@@ -52,7 +52,7 @@ T = {
     "dl_note_h": "Primeira vez no Mac",
     "dl_note": [
       "Abra o arquivo .dmg e arraste o ChacotaMix para a pasta Aplicativos.",
-      "Se o Mac disser que não pode abrir o app: abra Ajustes do Sistema → Privacidade e Segurança, desça até o aviso do ChacotaMix e clique em <b>Abrir mesmo assim</b>.",
+      "Na primeira vez, o Mac pergunta se você quer abrir um app baixado da internet: clique em <b>Abrir</b>.",
     ],
     "dl_checksum": "Código de verificação (SHA-256)",
     "dl_all": "Todas as versões",
@@ -135,7 +135,7 @@ T = {
     "dl_note_h": "First time on the Mac",
     "dl_note": [
       "Open the .dmg file and drag ChacotaMix into Applications.",
-      "If the Mac says it can't open the app: open System Settings → Privacy &amp; Security, scroll to the ChacotaMix message and click <b>Open Anyway</b>.",
+      "The first time, the Mac asks whether to open an app downloaded from the internet: click <b>Open</b>.",
     ],
     "dl_checksum": "Checksum (SHA-256)",
     "dl_all": "All versions",
