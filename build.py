@@ -42,7 +42,7 @@ T = {
     "flx4_p": [
       "Ligue a DDJ-FLX4 no USB e pronto: os decks, o mixer, os pads, o BROWSE e o LOAD funcionam direto.",
       "No Mac, a música sai pela FLX4 e você ouve a pré-escuta no fone (CUE). Também dá para tocar numa caixa Bluetooth e usar a FLX4 só para o fone.",
-      "No iPhone e no Android, você também pode ligar a FLX4 pelo cabo USB para controlar os decks.",
+      "No Android, ligue a DDJ-FLX4 por USB para controlar os decks e ouvir a pré-escuta no fone, com a mixagem saindo nas caixas.",
     ],
     "dl_h": "Baixar",
     "dl_mac": "Mac", "dl_mac_req": "macOS 14 ou mais novo",
@@ -125,7 +125,7 @@ T = {
     "flx4_p": [
       "Plug the DDJ-FLX4 in over USB and go: decks, mixer, pads, BROWSE and LOAD work right away.",
       "On the Mac the mix plays through the FLX4 and you pre-listen on headphones (CUE). You can also play through a Bluetooth speaker and use the FLX4 for headphones only.",
-      "On iPhone and Android you can also plug in the FLX4 over USB to control the decks.",
+      "On Android, plug the DDJ-FLX4 in over USB to control the decks and cue on headphones while the mix plays on the speakers.",
     ],
     "dl_h": "Download",
     "dl_mac": "Mac", "dl_mac_req": "macOS 14 or later",
