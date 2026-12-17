@@ -104,7 +104,7 @@ T = {
       ]),
       ("Câmera", [
         "No celular, a câmera é usada só para ler o código QR que conecta o celular ao computador. A imagem é lida no próprio aparelho e não é guardada nem enviada. Também dá para digitar o código.",
-        "No Android, a leitura do QR usa o Google ML Kit, que roda no próprio aparelho. Segundo o Google, o ML Kit envia ao Google, por conexão cifrada (HTTPS), dados de diagnóstico e uso: informações do aparelho (fabricante, modelo, versão do sistema), do app (nome do pacote e versão), um identificador por instalação que, segundo o Google, não serve para identificar você nem o aparelho, e métricas de desempenho, configuração e códigos de erro. O Google diz que não repassa esses dados a terceiros. A imagem da câmera não está nessa lista. Fonte: página “ML Kit data disclosure” do Google. No iPhone, a leitura usa o leitor da própria Apple (Vision), sem o ML Kit. " + C("se o ML Kit envia esses dados também quando a leitura do QR não é usada"),
+        "No Android, a leitura do QR usa o Google ML Kit, que roda no próprio aparelho. Segundo o Google, o ML Kit envia ao Google, por conexão cifrada (HTTPS), dados de diagnóstico e uso: informações do aparelho (fabricante, modelo, versão do sistema), do app (nome do pacote e versão), um identificador por instalação que, segundo o Google, não serve para identificar você nem o aparelho, e métricas de desempenho, configuração e códigos de erro. O Google diz que não repassa esses dados a terceiros. A imagem da câmera não está nessa lista. Fonte: página “ML Kit data disclosure” do Google. No iPhone, a leitura usa o leitor da própria Apple (Vision), sem o ML Kit. " + "O app só liga o leitor de QR quando você abre a tela de parear.",
       ]),
       ("Microfone", [
         "Só no Mac: o app usa o microfone quando você mede o atraso de uma caixa Bluetooth, por alguns segundos. Nada é gravado nem enviado. O app de celular não usa o microfone.",
@@ -127,7 +127,7 @@ T = {
         "O app envia um pequeno resumo por sessão de uso: modelo do aparelho, versão do sistema, versão do app e números como tempo dos quadros, falhas de áudio e uso de memória. Nunca nomes de músicas, arquivos ou dados pessoais.",
         "Esse resumo só é enviado por aparelhos conectados à nuvem, mas não guarda qual aparelho nem qual conta enviou.",
         "Para desligar: no celular, Ajustes → Desempenho → Compartilhar dados de desempenho; no Mac, Ajustes → Desempenho → Compartilhar estatísticas de desempenho.",
-        "Hoje esses resumos não têm prazo automático para serem apagados. " + C("prazo de retenção das estatísticas de desempenho"),
+        "Hoje esses resumos não têm prazo automático para serem apagados.",
       ]),
       ("Excluir a conta e os dados", [
         "No app: Conta → Excluir conta. Sem o app: página <a href=\"excluir-conta.html\">Excluir conta</a>.",
@@ -137,14 +137,13 @@ T = {
         "Os dados no seu aparelho (músicas, análises, gravações) não são apagados pela exclusão da conta. Para apagar, desinstale o app ou apague os dados dele no aparelho.",
       ]),
       ("Idade", [
-        C("texto sobre idade revisado pelo responsável / jurídico"),
         "O ChacotaMix é feito para pessoas a partir de 13 anos. Quem tem menos de 13 anos não deve criar uma conta.",
         "Adolescentes (de 13 a 17 anos) podem usar o app. Recomendamos que um pai, mãe ou responsável saiba que eles usam. Os recursos da conta (compartilhar músicas, links) funcionam do mesmo jeito para todo mundo.",
         "Não pedimos nem guardamos a idade ou a data de nascimento.",
-        "Se soubermos que uma conta é de alguém com menos de 13 anos, nós a excluímos. Um pai, mãe ou responsável pode pedir a exclusão pela página <a href=\"excluir-conta.html\">Excluir conta</a> ou por: " + C("canal privado de contato, por exemplo um e-mail"),
+        "Se soubermos que uma conta é de alguém com menos de 13 anos, nós a excluímos. Um pai, mãe ou responsável pode pedir a exclusão pela página <a href=\"excluir-conta.html\">Excluir conta</a> ou por: " + "o e-mail de contato do desenvolvedor, que aparece na página do ChacotaMix no Google Play e na App Store.",
       ]),
       ("Empresas que usamos", [
-        "Convex (servidor e banco de dados), Cloudflare R2 (arquivos de áudio), Google e Apple (só se você entrar com eles), Google ML Kit (leitura do QR no Android, veja Câmera), Apple Push Notification service (avisos no iPhone) e um serviço de envio de e-mail para os códigos de login. " + C("nome do serviço de e-mail usado em produção (o código usa o Resend)"),
+        "Convex (servidor e banco de dados), Cloudflare R2 (arquivos de áudio), Google e Apple (só se você entrar com eles), Google ML Kit (leitura do QR no Android, veja Câmera), Apple Push Notification service (avisos no iPhone) e o Resend (envio dos códigos de login por e-mail).",
         "Não compartilhamos dados com outras empresas para publicidade.",
       ]),
       ("O que não fazemos", [
@@ -152,14 +151,45 @@ T = {
         "Este site não usa cookies, rastreamento nem fontes ou scripts de terceiros. A página Excluir conta só fala com o servidor do ChacotaMix quando você pede.",
       ]),
       ("Responsável e contato", [
-        "Responsável pelos dados: " + C("nome da pessoa ou empresa responsável (controlador) e país"),
+        "Responsável pelos dados: " + "o desenvolvedor do ChacotaMix, indicado como desenvolvedor na página do app no Google Play e na App Store.",
         f'Para dúvidas gerais, use a página de <a href="suporte.html">suporte</a>. Ela é pública: não coloque e-mail nem dados pessoais lá.',
-        "Para pedidos sobre os seus dados (acesso, correção, exclusão): " + C("canal privado de contato, por exemplo um e-mail"),
+        "Para pedidos sobre os seus dados (acesso, correção, exclusão): " + "o e-mail de contato do desenvolvedor, que aparece na página do ChacotaMix no Google Play e na App Store.",
       ]),
     ],
-    "updated": "Atualizado em 17/12/2026. Rascunho, ainda não aprovado.",
+    "updated": "Atualizado em 17/12/2026.",
     "support_file": "suporte.html", "privacy_file": "privacidade.html",
     "delete_link": "Excluir conta", "delete_file": "excluir-conta.html",
+    "terms_link": "Termos de uso", "terms_file": "termos.html",
+    "terms_title": "Termos de uso do ChacotaMix",
+    "terms_body": [
+      ("Quem pode usar", [
+        "O ChacotaMix é para pessoas a partir de 13 anos. A conta é opcional: o app funciona sem ela.",
+        "Ao usar o app ou criar uma conta, você concorda com estes termos e com a página de <a href=\"privacidade.html\">privacidade</a>.",
+      ]),
+      ("O que você pode enviar", [
+        "Com uma conta, você pode guardar músicas na nuvem e enviar músicas para outras pessoas, por @nome, e-mail ou link.",
+        "Você é responsável pelo que envia. Só envie músicas que você tem o direito de compartilhar.",
+      ]),
+      ("O que é proibido", [
+        "Nudez, pornografia ou qualquer conteúdo sexual explícito.",
+        "Qualquer conteúdo que sexualize ou ponha em risco menores de idade. Isso é denunciado às autoridades quando a lei exige.",
+        "Violência gráfica ou conteúdo que incentive violência, automutilação ou terrorismo.",
+        "Ódio, assédio, ameaças ou bullying contra qualquer pessoa ou grupo.",
+        "Conteúdo ilegal, golpes, spam ou arquivos maliciosos.",
+        "Usar o compartilhamento para perseguir ou importunar alguém.",
+      ]),
+      ("Denúncias e medidas", [
+        "Ao receber uma música, você pode denunciá-la e bloquear quem enviou. Denúncias sobre menores e conteúdo sexual são tratadas com prioridade.",
+        "Podemos pausar links, remover conteúdo e encerrar contas que violem estes termos, com ou sem aviso.",
+      ]),
+      ("Sem garantias", [
+        "O app é oferecido como está. Faça cópia das suas músicas: não garantimos que a nuvem nunca falhe.",
+      ]),
+      ("Contato", [
+        "Dúvidas gerais: página de <a href=\"suporte.html\">suporte</a> (pública). Pedidos privados: o e-mail de contato do desenvolvedor, que aparece na página do ChacotaMix no Google Play e na App Store.",
+      ]),
+    ],
+    "terms_updated": "Atualizado em 17/12/2026.",
     "delete_title": "Excluir a conta do ChacotaMix",
     "delete_intro": [
       "Aqui você pede a exclusão da sua conta do ChacotaMix e dos dados dela, no app ou por esta página, sem o app.",
@@ -181,7 +211,7 @@ T = {
     "delete_web_h": "Por esta página, sem o app",
     "delete_web_p": [
       "Entre com um código enviado para o e-mail da sua conta. Depois você vê a conta e confirma a exclusão.",
-      "Entrou com o Google ou a Apple? Use o mesmo e-mail: o código entra na mesma conta. Se você usou “Ocultar meu e-mail” da Apple, use o endereço que a Apple criou (termina em privaterelay.appleid.com). " + C("confirmar que o código chega nesses endereços da Apple"),
+      "Entrou com o Google ou a Apple? Use o mesmo e-mail: o código entra na mesma conta. Se você usou “Ocultar meu e-mail” da Apple, use o endereço que a Apple criou (termina em privaterelay.appleid.com). " + "Se o código não chegar, exclua a conta pelo app.",
       "Se não existir conta com esse e-mail, entrar cria uma conta vazia, que você pode excluir aqui mesmo.",
     ],
     "delete_js": {
@@ -211,7 +241,7 @@ T = {
     ],
     "delete_other_h": "Não consegue entrar?",
     "delete_other": [
-      "Se você não tem mais acesso ao e-mail da conta, peça a exclusão por: " + C("canal privado de contato para pedidos de exclusão, por exemplo um e-mail"),
+      "Se você não tem mais acesso ao e-mail da conta, peça a exclusão por: " + "o e-mail de contato do desenvolvedor, que aparece na página do ChacotaMix no Google Play e na App Store.",
       "Não peça pela página de suporte: ela é pública.",
     ],
   },
@@ -301,7 +331,7 @@ T = {
       ]),
       ("Camera", [
         "On the phone, the camera is used only to read the QR code that connects the phone to the computer. The image is read on the device and is not stored or sent. You can also type the code.",
-        "On Android, reading the QR code uses Google ML Kit, which runs on the device. According to Google, ML Kit sends Google diagnostic and usage data over an encrypted connection (HTTPS): device information (manufacturer, model, OS version), app information (package name and version), a per-installation identifier that Google says is not meant to identify you or the device, and performance metrics, configuration and error codes. Google says it does not transfer this data to third parties. The camera image is not on that list. Source: Google's “ML Kit data disclosure” page. On iPhone, QR reading uses Apple's own reader (Vision), not ML Kit. " + C("whether ML Kit also sends this data when the QR reader is not used"),
+        "On Android, reading the QR code uses Google ML Kit, which runs on the device. According to Google, ML Kit sends Google diagnostic and usage data over an encrypted connection (HTTPS): device information (manufacturer, model, OS version), app information (package name and version), a per-installation identifier that Google says is not meant to identify you or the device, and performance metrics, configuration and error codes. Google says it does not transfer this data to third parties. The camera image is not on that list. Source: Google's “ML Kit data disclosure” page. On iPhone, QR reading uses Apple's own reader (Vision), not ML Kit. " + "The app only starts the QR reader when you open the pairing screen.",
       ]),
       ("Microphone", [
         "Mac only: the app uses the microphone when you measure a Bluetooth speaker's delay, for a few seconds. Nothing is recorded or sent. The phone app does not use the microphone.",
@@ -324,7 +354,7 @@ T = {
         "The app sends a small summary per session: device model, system version, app version and numbers such as frame times, audio dropouts and memory use. Never song titles, file names or anything personal.",
         "Only devices connected to the cloud send it, but it does not record which device or account sent it.",
         "To turn it off: on the phone, Settings → Performance → Share performance stats; on the Mac, Settings → Performance → Share performance stats.",
-        "Today these summaries have no automatic deletion period. " + C("retention period for performance stats"),
+        "Today these summaries have no automatic deletion period.",
       ]),
       ("Deleting your account and data", [
         "In the app: Account → Delete account. Without the app: the <a href=\"delete-account.html\">Delete account</a> page.",
@@ -334,14 +364,13 @@ T = {
         "Data on your device (songs, analysis, recordings) is not deleted with the account. To delete it, uninstall the app or clear its data on the device.",
       ]),
       ("Age", [
-        C("age text reviewed by the controller / legal"),
         "ChacotaMix is meant for people aged 13 and up. People under 13 should not create an account.",
         "Teens (13 to 17) can use the app. We recommend that a parent or guardian knows they use it. Account features (sharing songs, links) work the same way for everyone.",
         "We don't ask for or store your age or date of birth.",
-        "If we learn that an account belongs to someone under 13, we delete it. A parent or guardian can ask for deletion on the <a href=\"delete-account.html\">Delete account</a> page or through: " + C("private contact channel, e.g. an email address"),
+        "If we learn that an account belongs to someone under 13, we delete it. A parent or guardian can ask for deletion on the <a href=\"delete-account.html\">Delete account</a> page or through: " + "the developer contact email shown on ChacotaMix's Google Play and App Store pages.",
       ]),
       ("Companies we use", [
-        "Convex (server and database), Cloudflare R2 (audio files), Google and Apple (only if you sign in with them), Google ML Kit (QR reading on Android, see Camera), Apple Push Notification service (iPhone notices) and an email service for sign-in codes. " + C("name of the email service used in production (the code uses Resend)"),
+        "Convex (server and database), Cloudflare R2 (audio files), Google and Apple (only if you sign in with them), Google ML Kit (QR reading on Android, see Camera), Apple Push Notification service (iPhone notices) and Resend (sends the sign-in codes by email).",
         "We don't share data with other companies for advertising.",
       ]),
       ("What we don't do", [
@@ -349,14 +378,45 @@ T = {
         "This site uses no cookies, no tracking and no third-party fonts or scripts. The Delete account page talks to the ChacotaMix server only when you ask it to.",
       ]),
       ("Controller and contact", [
-        "Responsible for the data: " + C("name of the person or company responsible (controller) and country"),
+        "Responsible for the data: " + "the ChacotaMix developer, named as the developer on the app's Google Play and App Store pages.",
         'For general questions, use the <a href="support.html">support</a> page. It is public: don\'t put your email or personal data there.',
-        "For requests about your data (access, correction, deletion): " + C("private contact channel, e.g. an email address"),
+        "For requests about your data (access, correction, deletion): " + "the developer contact email shown on ChacotaMix's Google Play and App Store pages.",
       ]),
     ],
-    "updated": "Updated 2026-12-17. Draft, not yet approved.",
+    "updated": "Updated 2026-12-17.",
     "support_file": "support.html", "privacy_file": "privacy.html",
     "delete_link": "Delete account", "delete_file": "delete-account.html",
+    "terms_link": "Terms of use", "terms_file": "terms.html",
+    "terms_title": "ChacotaMix terms of use",
+    "terms_body": [
+      ("Who can use it", [
+        "ChacotaMix is for people aged 13 and up. An account is optional: the app works without one.",
+        "By using the app or creating an account, you agree to these terms and to the <a href=\"privacy.html\">privacy</a> page.",
+      ]),
+      ("What you can send", [
+        "With an account you can keep songs in the cloud and send songs to other people, by @handle, email or link.",
+        "You are responsible for what you send. Only send music you have the right to share.",
+      ]),
+      ("What is not allowed", [
+        "Nudity, pornography or any sexually explicit content.",
+        "Anything that sexualises or endangers minors. This is reported to the authorities where the law requires it.",
+        "Graphic violence, or content that encourages violence, self-harm or terrorism.",
+        "Hate, harassment, threats or bullying against any person or group.",
+        "Illegal content, scams, spam or malicious files.",
+        "Using sharing to stalk or pester someone.",
+      ]),
+      ("Reports and enforcement", [
+        "When you receive a song, you can report it and block the sender. Reports about minors and sexual content are handled first.",
+        "We may pause links, remove content and close accounts that break these terms, with or without notice.",
+      ]),
+      ("No warranty", [
+        "The app is provided as is. Keep copies of your music: we don't promise the cloud will never fail.",
+      ]),
+      ("Contact", [
+        "General questions: the <a href=\"support.html\">support</a> page (public). Private requests: the developer contact email shown on ChacotaMix's Google Play and App Store pages.",
+      ]),
+    ],
+    "terms_updated": "Updated 17/12/2026.",
     "delete_title": "Delete your ChacotaMix account",
     "delete_intro": [
       "Here you can ask for your ChacotaMix account and its data to be deleted, in the app or on this page, without the app.",
@@ -378,7 +438,7 @@ T = {
     "delete_web_h": "On this page, without the app",
     "delete_web_p": [
       "Sign in with a code sent to your account's email. Then you see the account and confirm the deletion.",
-      "Signed in with Google or Apple? Use the same email: the code signs in to the same account. If you used Apple's “Hide My Email”, use the address Apple created (it ends in privaterelay.appleid.com). " + C("confirm the code reaches these Apple addresses"),
+      "Signed in with Google or Apple? Use the same email: the code signs in to the same account. If you used Apple's “Hide My Email”, use the address Apple created (it ends in privaterelay.appleid.com). " + "If the code doesn't arrive, delete the account in the app.",
       "If there is no account with that email, signing in creates an empty one, which you can delete right here.",
     ],
     "delete_js": {
@@ -408,7 +468,7 @@ T = {
     ],
     "delete_other_h": "Can't sign in?",
     "delete_other": [
-      "If you no longer have access to the account's email, ask for deletion through: " + C("private contact channel for deletion requests, e.g. an email address"),
+      "If you no longer have access to the account's email, ask for deletion through: " + "the developer contact email shown on ChacotaMix's Google Play and App Store pages.",
       "Don't ask on the support page: it is public.",
     ],
   },
@@ -610,7 +670,7 @@ def header(t, depth, other_href):
 
 def footer(t):
   return f"""<footer><div class="wrap">
-<p><a href="{t['support_file']}">{t['support_link']}</a><a href="{t['privacy_file']}">{t['privacy_link']}</a><a href="{t['delete_file']}">{t['delete_link']}</a><a href="{REPO}/releases">{t['dl_all']}</a></p>
+<p><a href="{t['support_file']}">{t['support_link']}</a><a href="{t['privacy_file']}">{t['privacy_link']}</a><a href="{t['delete_file']}">{t['delete_link']}</a><a href="{t['terms_file']}">{t['terms_link']}</a><a href="{REPO}/releases">{t['dl_all']}</a></p>
 <p>{t['footer']}</p>
 </div></footer>
 """
@@ -689,6 +749,9 @@ def page(key, kind):
     body += f"<h2>{t['delete_what_h']}</h2><ul>" + "".join(f"<li>{li}</li>" for li in t["delete_what"]) + "</ul>"
     body += f"<h2>{t['delete_other_h']}</h2>" + "".join(f"<p>{p}</p>" for p in t["delete_other"])
     script = f'<script src="{up}delete-account.js"></script>\n'
+  elif kind == "terms":
+    body = "".join(f"<h2>{h}</h2><ul>" + "".join(f"<li>{li}</li>" for li in items) + "</ul>" for h, items in t["terms_body"])
+    body += f'<p class="note">{t["terms_updated"]}</p>'
   else:
     body = "".join(f"<h2>{h}</h2><ul>" + "".join(f"<li>{li}</li>" for li in items) + "</ul>" for h, items in t["privacy_body"])
     body += f'<p class="note">{t["updated"]}</p>'
@@ -710,6 +773,7 @@ def main():
     (ROOT / t["dir"] / t["support_file"]).write_text(page(key, "support"))
     (ROOT / t["dir"] / t["privacy_file"]).write_text(page(key, "privacy"))
     (ROOT / t["dir"] / t["delete_file"]).write_text(page(key, "delete"))
+    (ROOT / t["dir"] / t["terms_file"]).write_text(page(key, "terms"))
   (ROOT / "delete-account.js").write_text(DEL_JS.lstrip())
   rel = ROOT / "releases.json"
   if not rel.exists():
