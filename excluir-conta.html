@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excluir a conta do ChacotaMix · ChacotaMix</title>
+<meta name="description" content="ChacotaMix é um app de DJ para Mac, iPhone e Android, com suporte à controladora Pioneer DDJ-FLX4.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="img/mark.svg" alt="" width="44" height="44">ChacotaMix</a>
+<nav aria-label="menu"><a href="./#recursos">Recursos</a><a href="./#flx4">DDJ-FLX4</a><a href="./#baixar">Baixar</a><a href="suporte.html">Suporte</a><a class="lang" href="en/delete-account.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main><section><div class="wrap prose">
+<h1>Excluir a conta do ChacotaMix</h1>
+<p>Aqui você pede a exclusão da sua conta do ChacotaMix e dos dados dela, no app ou por esta página, sem o app.</p><p>Se você usa o app sem conta, não há conta para excluir: as suas músicas ficam só no aparelho.</p><h2>No app</h2><h3>No iPhone ou no Android</h3><ol><li>Abra o ChacotaMix e toque no ícone de pessoa no alto da tela (<b>Conta</b>). Também dá para ir na aba <b>NUVEM</b> e tocar em <b>Conta</b>.</li><li>Toque em <b>Excluir conta</b>.</li><li>Na confirmação, toque em <b>Excluir conta</b> de novo.</li></ol><h3>No Mac</h3><ol><li>Abra o ChacotaMix e vá em <b>Ajustes…</b> (⌘ vírgula) → <b>Conta</b>.</li><li>Clique em <b>Excluir conta</b>.</li><li>Na pergunta <b>Excluir sua conta?</b>, clique em <b>Excluir conta</b>.</li></ol><h2>Por esta página, sem o app</h2><p>Entre com um código enviado para o e-mail da sua conta. Depois você vê a conta e confirma a exclusão.</p><p>Entrou com o Google ou a Apple? Use o mesmo e-mail: o código entra na mesma conta. Se você usou “Ocultar meu e-mail” da Apple, use o endereço que a Apple criou (termina em privaterelay.appleid.com). <mark class="todo">[CONFIRMAR: confirmar que o código chega nesses endereços da Apple]</mark></p><p>Se não existir conta com esse e-mail, entrar cria uma conta vazia, que você pode excluir aqui mesmo.</p><div class="card delbox" id="del" data-convex="https://nautical-horse-908.convex.cloud" data-lang="pt-BR" data-msgs="{&quot;email&quot;: &quot;E-mail da conta&quot;, &quot;send&quot;: &quot;Enviar código&quot;, &quot;code&quot;: &quot;Código de 6 dígitos&quot;, &quot;enter&quot;: &quot;Entrar&quot;, &quot;sent&quot;: &quot;Enviamos um código para {email}. Ele vale 10 minutos.&quot;, &quot;again&quot;: &quot;Usar outro e-mail&quot;, &quot;account&quot;: &quot;Esta é a conta que será excluída:&quot;, &quot;name&quot;: &quot;Nome&quot;, &quot;handle&quot;: &quot;Nome de usuário&quot;, &quot;mail&quot;: &quot;E-mail&quot;, &quot;used&quot;: &quot;Espaço usado na nuvem&quot;, &quot;check&quot;: &quot;Entendo que isso apaga a conta e os dados dela na nuvem, e que não dá para desfazer.&quot;, &quot;delete&quot;: &quot;Excluir minha conta&quot;, &quot;cancel&quot;: &quot;Cancelar e sair da conta&quot;, &quot;done&quot;: &quot;Pronto: a sua conta foi excluída. O login e as sessões já foram encerrados, e a biblioteca na nuvem é apagada em seguida.&quot;, &quot;cancelled&quot;: &quot;Você saiu da conta. Nada foi excluído.&quot;, &quot;busy&quot;: &quot;Aguarde…&quot;, &quot;INVALID_EMAIL&quot;: &quot;Esse e-mail não parece certo.&quot;, &quot;RATE_LIMITED&quot;: &quot;Muitas tentativas. Espere um pouco e tente de novo.&quot;, &quot;EMAIL_NOT_CONFIGURED&quot;: &quot;O login por e-mail ainda não está disponível.&quot;, &quot;WRONG_CODE&quot;: &quot;Código errado. Tentativas restantes: {n}.&quot;, &quot;CODE_EXPIRED&quot;: &quot;Código expirado. Peça um novo.&quot;, &quot;NOT_SIGNED_IN&quot;: &quot;A sessão expirou. Entre de novo.&quot;, &quot;network&quot;: &quot;Não foi possível falar com o servidor. Verifique a internet e tente de novo.&quot;, &quot;error&quot;: &quot;Algo deu errado: {detail}&quot;, &quot;nojs&quot;: &quot;Esta parte da página precisa de JavaScript ligado no navegador.&quot;}">
+<noscript><p class="err">Esta parte da página precisa de JavaScript ligado no navegador.</p></noscript>
+<form id="del-email" hidden><label for="del-email-in">E-mail da conta</label>
+<input id="del-email-in" type="email" autocomplete="email" required>
+<div class="row"><button class="btn" type="submit">Enviar código</button></div></form>
+<form id="del-code" hidden><p id="del-sent" role="status"></p><label for="del-code-in">Código de 6 dígitos</label>
+<input id="del-code-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+<div class="row"><button class="btn" type="submit">Entrar</button><button class="btn sec" type="button" id="del-again">Usar outro e-mail</button></div></form>
+<div class="acct" id="del-acct" hidden><p>Esta é a conta que será excluída:</p>
+<dl><dt>Nome</dt><dd id="del-name"></dd><dt>Nome de usuário</dt><dd id="del-handle"></dd><dt>E-mail</dt><dd id="del-mail"></dd><dt>Espaço usado na nuvem</dt><dd id="del-used"></dd></dl>
+<label class="check"><input type="checkbox" id="del-check"><span>Entendo que isso apaga a conta e os dados dela na nuvem, e que não dá para desfazer.</span></label>
+<div class="row"><button class="btn danger" type="button" id="del-go" disabled>Excluir minha conta</button><button class="btn sec" type="button" id="del-cancel">Cancelar e sair da conta</button></div></div>
+<p class="ok" id="del-done" role="status" tabindex="-1" hidden></p>
+<p class="err" id="del-err" role="alert"></p>
+</div><h2>O que é apagado e o que fica</h2><ul><li><b>Na hora:</b> o login com e-mail, Google e Apple deixa de funcionar, as sessões são encerradas, os aparelhos são desconectados, os códigos de notificação são apagados e o seu e-mail, nome, foto e @nome são removidos.</li><li><b>Logo em seguida, de forma automática:</b> a biblioteca na nuvem, as playlists, os aparelhos, os compartilhamentos enviados e recebidos, os seus bloqueios e o registro da conta. Os arquivos de áudio que mais ninguém tem são apagados do armazenamento.</li><li><b>O que fica:</b> as músicas que outras pessoas já adicionaram às bibliotecas delas; os relatórios de travamento (apagados em 90 dias) e as estatísticas de desempenho, que não são ligados à conta; as denúncias que você fez ou recebeu; os bloqueios que outras pessoas fizeram contra você; e os registros de aviso (apagados depois de 7 dias, quando o próximo aviso é processado). Nesses registros fica só um número interno, que não leva mais a você.</li><li><b>No seu aparelho:</b> as músicas, análises e gravações não são apagadas. Para apagar, desinstale o app ou apague os dados dele.</li><li>Mais detalhes na página de <a href="privacidade.html">privacidade</a>.</li></ul><h2>Não consegue entrar?</h2><p>Se você não tem mais acesso ao e-mail da conta, peça a exclusão por: <mark class="todo">[CONFIRMAR: canal privado de contato para pedidos de exclusão, por exemplo um e-mail]</mark></p><p>Não peça pela página de suporte: ela é pública.</p>
+</div></section></main>
+<footer><div class="wrap">
+<p><a href="suporte.html">Suporte</a><a href="privacidade.html">Privacidade</a><a href="excluir-conta.html">Excluir conta</a><a href="https://github.com/rodriigovieira/chacotamix/releases">Todas as versões</a></p>
+<p>ChacotaMix. Sem anúncios, sem cookies, sem rastreamento neste site.</p>
+</div></footer>
+<script src="delete-account.js"></script>
+</body></html>

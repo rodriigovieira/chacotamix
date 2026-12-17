@@ -41,6 +41,28 @@ figcaption{margin-top:.5rem;font-size:1.05rem;color:var(--muted)}
 .prose p,.prose ul{max-width:860px}
 .prose h2{margin-top:2.2rem;font-size:1.5rem}
 .prose li{margin:.4rem 0}
+mark.todo{background:var(--b);color:#0E1015;font-weight:800;padding:0 .3em;border-radius:.3em}
+.prose h3{margin-top:1.4rem}
+.prose ol li{margin:.5rem 0}
+.delbox{max-width:860px;margin:1.4rem 0;display:flex;flex-direction:column;gap:1rem}
+.delbox form,.delbox .acct{display:flex;flex-direction:column;gap:.8rem}
+.delbox [hidden]{display:none!important}
+.delbox label{font-weight:700}
+.delbox input[type=email],.delbox input[type=text]{font:inherit;font-size:1.2rem;padding:.6rem .8rem;border-radius:.6rem;border:2px solid var(--border);background:var(--bg);color:var(--text);max-width:24rem}
+.delbox input:focus-visible,.delbox button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.delbox .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.delbox .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400}
+.delbox .check input{width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none}
+.delbox dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:0}
+.delbox dt{color:var(--muted)}
+.delbox dd{margin:0;font-weight:700;word-break:break-all}
+button.btn{cursor:pointer;font-family:inherit}
+button.btn:disabled{opacity:.5;cursor:default}
+.btn.danger{background:#FF6B6B;color:#0E1015}
+.btn.sec{background:var(--raised);color:var(--text);border:2px solid var(--border)}
+.delbox .err,.err{color:#FFB4B4;font-weight:700;margin:0}
+.err:empty{display:none}
+.delbox .ok{color:var(--ok);font-weight:700;font-size:1.2rem;margin:0}
 footer{padding:2rem 0 3rem;color:var(--muted)}
 footer a{margin-right:1.2rem}
 @media (max-width:720px){html{font-size:20px}.hero{grid-template-columns:1fr}.hero img{width:140px;height:140px;order:-1}h1{font-size:2.1rem}}

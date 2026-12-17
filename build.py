@@ -6,8 +6,14 @@ The Mac download button is filled in the browser from releases.json, which scrip
 """
 from pathlib import Path
 import html
+import json
 
 ROOT = Path(__file__).resolve().parent
+# A visible "to be confirmed" marker for facts the code and the current site don't state. Search for "CONFIRMAR".
+def C(s):
+  return f'<mark class="todo">[CONFIRMAR: {s}]</mark>'
+# The production backend the apps use (public, also in the app binaries). The deletion page talks to it from the browser.
+CONVEX = "https://nautical-horse-908.convex.cloud"
 IPHONE = "https://apps.apple.com/app/id6838121840"
 REPO = "https://github.com/rodriigovieira/chacotamix"
 
@@ -64,36 +70,149 @@ T = {
       f'<a class="btn" href="{REPO}/issues">Abrir um pedido de suporte</a>',
       "Diga qual aparelho você usa (Mac, iPhone ou Android), a versão do app e o que aconteceu.",
       "Não coloque e-mail, senha nem outros dados pessoais no pedido: ele é público.",
+      'Para excluir a sua conta e os dados dela, veja <a href="excluir-conta.html">Excluir conta</a>. Sobre os seus dados, veja <a href="privacidade.html">Privacidade</a>.',
     ],
     "privacy_title": "Privacidade",
     "privacy_body": [
-      ("O que fica no seu aparelho", [
+      ("Resumo", [
+        "Você pode usar o ChacotaMix sem conta. Sem conta, suas músicas e a biblioteca ficam só no seu aparelho.",
+        "Não mostramos anúncios, não usamos ID de publicidade e não vendemos dados.",
+        "Você pode excluir a conta no app ou pela página <a href=\"excluir-conta.html\">Excluir conta</a>, sem o app.",
+      ]),
+      ("O que fica só no seu aparelho", [
         "Suas músicas, as análises (BPM, tom, ondas, pontos de CUE), as playlists, as gravações e os ajustes ficam guardados no próprio aparelho.",
+        "A análise das músicas, inclusive a detecção de voz (a faixa de voz), é feita no próprio aparelho. O áudio não é enviado para isso.",
         "No Mac, as músicas importadas são copiadas para a pasta do app.",
       ]),
-      ("Conta e nuvem (opcional)", [
-        "Você pode usar o app sem conta.",
-        "Se você entrar com uma conta (código por e-mail, Google ou Apple), guardamos o seu e-mail para o login.",
-        "Com a conta, a biblioteca (títulos, artistas, análises, playlists) e os arquivos de áudio que você enviar ficam guardados na nuvem, para aparecer nos seus outros aparelhos.",
-        "Se você compartilhar uma música com outra pessoa, ela recebe o arquivo e a análise dessa música.",
-        "Você pode apagar a conta pelo app. Isso apaga os dados da conta na nuvem.",
+      ("Conta (opcional)", [
+        "Para entrar, você usa um código por e-mail, o Google ou a Apple.",
+        "Guardamos o seu e-mail (quando ele é confirmado), o nome de exibição e o nome de usuário (@nome). Você pode mudar os dois no app.",
+        "Se você entrar com o Google, guardamos também o nome e o link da foto do perfil que o Google envia. Se entrar com a Apple, guardamos o nome que a Apple envia no primeiro login. Com “Ocultar meu e-mail”, guardamos o endereço que a Apple cria para o app.",
+        "Para cada aparelho conectado à conta, guardamos o tipo (Mac, iPhone ou Android), o nome do computador no Mac e quando ele foi usado pela última vez. A chave de acesso do aparelho é guardada só de forma cifrada (hash).",
+        "Quem compartilha músicas com você, ou procura o seu @nome exato ou o seu e-mail exato para compartilhar, vê o seu nome de exibição e o seu @nome. O seu e-mail não é mostrado para outras pessoas.",
+      ]),
+      ("Biblioteca e músicas na nuvem (com conta)", [
+        "Com a conta, a biblioteca (títulos, artistas, nomes dos arquivos, duração, análises, pontos de CUE, anotações e playlists) fica guardada no nosso banco de dados na Convex, para aparecer nos seus outros aparelhos.",
+        "Os arquivos de áudio que você envia para a nuvem ficam guardados no Cloudflare R2. Um mesmo arquivo é guardado uma vez só, mesmo que mais de uma pessoa tenha essa música.",
+        "Tudo é enviado por conexão cifrada (HTTPS).",
+      ]),
+      ("Compartilhar músicas", [
+        "Quando você compartilha uma música com uma pessoa, ela recebe o arquivo, a análise dessa música, a sua mensagem (se escrever uma) e o seu nome de exibição e @nome.",
+        "Com um link de compartilhamento, quem abre o link vê numa página o título, o artista, o BPM, quem enviou e a mensagem. O link vale 7 dias (você pode escolher até 30) e serve para até 20 pessoas. Você pode cancelar um compartilhamento no app.",
+        "Quem já adicionou a música à própria biblioteca continua com ela, mesmo que você cancele o compartilhamento ou exclua a sua conta.",
+        "Se você denunciar uma música recebida, guardamos a denúncia (quem denunciou, a música compartilhada e o motivo) para análise.",
+      ]),
+      ("Câmera", [
+        "No celular, a câmera é usada só para ler o código QR que conecta o celular ao computador. A imagem é lida no próprio aparelho e não é guardada nem enviada. Também dá para digitar o código.",
       ]),
       ("Microfone", [
-        "O app só usa o microfone quando você mede o atraso de uma caixa Bluetooth, por alguns segundos. Nada é gravado nem enviado.",
+        "Só no Mac: o app usa o microfone quando você mede o atraso de uma caixa Bluetooth, por alguns segundos. Nada é gravado nem enviado. O app de celular não usa o microfone.",
       ]),
-      ("Dados de desempenho", [
-        "O app envia resumos de desempenho (modelo do aparelho, versão do sistema, versão do app e números como travadas e uso de memória), para acharmos e corrigirmos problemas. Esses resumos não têm suas músicas nem textos.",
+      ("Notificações", [
+        "O aviso “alguém compartilhou uma música com você” pode ser desligado em Ajustes → Conta → “Avisar quando alguém compartilhar uma música comigo”.",
+        "No Android, o próprio app pergunta ao nosso servidor, de tempos em tempos, se chegou música nova, e mostra o aviso no celular. Não usamos o serviço de notificações do Google.",
+        "No iPhone, os avisos chegam pelo serviço de notificações da Apple. Para isso guardamos o código de notificação do aparelho e o idioma do aviso. No Mac, o app mostra o aviso enquanto está aberto.",
+        "O código de notificação é apagado quando você sai da conta naquele aparelho ou exclui a conta.",
+        "Guardamos um registro de cada aviso (para quem, de quem, título e texto do aviso). Ele é apagado automaticamente depois de 7 dias, quando o próximo aviso é processado.",
+      ]),
+      ("Relatórios de travamento (diagnósticos)", [
+        "No iPhone e no Android, se o app fechar sozinho, travar, ficar sem memória ou demorar demais para carregar uma música, ele envia um relatório para a gente corrigir o problema.",
+        "O relatório tem: o tipo do problema, mensagens técnicas e trechos do código do app (com nomes de músicas, arquivos, endereços e e-mails removidos no celular e de novo no servidor), as etapas do carregamento com tempos e memória, o modelo do celular, a versão do sistema e a versão do app.",
+        "Ele usa um número aleatório desta instalação, que o servidor guarda só de forma cifrada (hash). Esse número não é ligado à sua conta nem ao aparelho conectado.",
+        "Para desligar: Ajustes → Desempenho → Enviar diagnósticos. Desligado, nada é enviado e os relatórios que esperavam envio são apagados.",
+        "Os relatórios são apagados automaticamente depois de 90 dias. Depois disso fica só a contagem de quantas vezes cada tipo de problema aconteceu, sem o número da instalação.",
+      ]),
+      ("Estatísticas de desempenho", [
+        "O app envia um pequeno resumo por sessão de uso: modelo do aparelho, versão do sistema, versão do app e números como tempo dos quadros, falhas de áudio e uso de memória. Nunca nomes de músicas, arquivos ou dados pessoais.",
+        "Esse resumo só é enviado por aparelhos conectados à nuvem, mas não guarda qual aparelho nem qual conta enviou.",
+        "Para desligar: no celular, Ajustes → Desempenho → Compartilhar dados de desempenho; no Mac, Ajustes → Desempenho → Compartilhar estatísticas de desempenho.",
+        "Hoje esses resumos não têm prazo automático para serem apagados. " + C("prazo de retenção das estatísticas de desempenho"),
+      ]),
+      ("Excluir a conta e os dados", [
+        "No app: Conta → Excluir conta. Sem o app: página <a href=\"excluir-conta.html\">Excluir conta</a>.",
+        "Na hora: o login com e-mail, Google e Apple deixa de funcionar, as sessões são encerradas, os aparelhos são desconectados, os códigos de notificação são apagados e o seu e-mail, nome, foto e @nome são removidos da conta.",
+        "Logo em seguida, de forma automática: a biblioteca na nuvem, as playlists, os aparelhos, os compartilhamentos que você enviou e recebeu, os seus bloqueios e o registro da conta são apagados. Os arquivos de áudio que mais ninguém tem são apagados do armazenamento.",
+        "O que fica: as músicas que outras pessoas já adicionaram às bibliotecas delas; os relatórios de travamento e as estatísticas de desempenho, que não são ligados à conta (por isso não conseguimos achá-los para apagar); as denúncias que você fez ou recebeu; os bloqueios que outras pessoas fizeram contra você; e os registros de aviso, até serem apagados como descrito acima. Nesses registros fica só um número interno da conta, que não leva mais a você.",
+        "Os dados no seu aparelho (músicas, análises, gravações) não são apagados pela exclusão da conta. Para apagar, desinstale o app ou apague os dados dele no aparelho.",
+      ]),
+      ("Idade", [
+        C("texto sobre idade revisado pelo responsável / jurídico"),
+        "O ChacotaMix é feito para pessoas a partir de 13 anos. Quem tem menos de 13 anos não deve criar uma conta.",
+        "Adolescentes (de 13 a 17 anos) podem usar o app. Recomendamos que um pai, mãe ou responsável saiba que eles usam. Os recursos da conta (compartilhar músicas, links) funcionam do mesmo jeito para todo mundo.",
+        "Não pedimos nem guardamos a idade ou a data de nascimento.",
+        "Se soubermos que uma conta é de alguém com menos de 13 anos, nós a excluímos. Um pai, mãe ou responsável pode pedir a exclusão pela página <a href=\"excluir-conta.html\">Excluir conta</a> ou por: " + C("canal privado de contato, por exemplo um e-mail"),
+      ]),
+      ("Empresas que usamos", [
+        "Convex (servidor e banco de dados), Cloudflare R2 (arquivos de áudio), Google e Apple (só se você entrar com eles), Apple Push Notification service (avisos no iPhone) e um serviço de envio de e-mail para os códigos de login. " + C("nome do serviço de e-mail usado em produção (o código usa o Resend)"),
+        "Não compartilhamos dados com outras empresas para publicidade.",
       ]),
       ("O que não fazemos", [
-        "Não mostramos anúncios e não vendemos dados.",
-        "Este site não usa cookies, rastreamento nem fontes ou scripts de terceiros.",
+        "Não mostramos anúncios, não usamos ID de publicidade e não vendemos dados.",
+        "Este site não usa cookies, rastreamento nem fontes ou scripts de terceiros. A página Excluir conta só fala com o servidor do ChacotaMix quando você pede.",
       ]),
-      ("Dúvidas", [
-        f'Fale com a gente pela página de <a href="suporte.html">suporte</a>.',
+      ("Responsável e contato", [
+        "Responsável pelos dados: " + C("nome da pessoa ou empresa responsável (controlador) e país"),
+        f'Para dúvidas gerais, use a página de <a href="suporte.html">suporte</a>. Ela é pública: não coloque e-mail nem dados pessoais lá.',
+        "Para pedidos sobre os seus dados (acesso, correção, exclusão): " + C("canal privado de contato, por exemplo um e-mail"),
       ]),
     ],
-    "updated": "Atualizado em 15/12/2026.",
+    "updated": "Atualizado em 17/12/2026. Rascunho, ainda não aprovado.",
     "support_file": "suporte.html", "privacy_file": "privacidade.html",
+    "delete_link": "Excluir conta", "delete_file": "excluir-conta.html",
+    "delete_title": "Excluir a conta do ChacotaMix",
+    "delete_intro": [
+      "Aqui você pede a exclusão da sua conta do ChacotaMix e dos dados dela, no app ou por esta página, sem o app.",
+      "Se você usa o app sem conta, não há conta para excluir: as suas músicas ficam só no aparelho.",
+    ],
+    "delete_app_h": "No app",
+    "delete_app": [
+      ("No iPhone ou no Android", [
+        "Abra o ChacotaMix e toque no ícone de pessoa no alto da tela (<b>Conta</b>). Também dá para ir na aba <b>NUVEM</b> e tocar em <b>Conta</b>.",
+        "Toque em <b>Excluir conta</b>.",
+        "Na confirmação, toque em <b>Excluir conta</b> de novo.",
+      ]),
+      ("No Mac", [
+        "Abra o ChacotaMix e vá em <b>Ajustes…</b> (⌘ vírgula) → <b>Conta</b>.",
+        "Clique em <b>Excluir conta</b>.",
+        "Na pergunta <b>Excluir sua conta?</b>, clique em <b>Excluir conta</b>.",
+      ]),
+    ],
+    "delete_web_h": "Por esta página, sem o app",
+    "delete_web_p": [
+      "Entre com um código enviado para o e-mail da sua conta. Depois você vê a conta e confirma a exclusão.",
+      "Entrou com o Google ou a Apple? Use o mesmo e-mail: o código entra na mesma conta. Se você usou “Ocultar meu e-mail” da Apple, use o endereço que a Apple criou (termina em privaterelay.appleid.com). " + C("confirmar que o código chega nesses endereços da Apple"),
+      "Se não existir conta com esse e-mail, entrar cria uma conta vazia, que você pode excluir aqui mesmo.",
+    ],
+    "delete_js": {
+      "email": "E-mail da conta", "send": "Enviar código", "code": "Código de 6 dígitos", "enter": "Entrar",
+      "sent": "Enviamos um código para {email}. Ele vale 10 minutos.", "again": "Usar outro e-mail",
+      "account": "Esta é a conta que será excluída:", "name": "Nome", "handle": "Nome de usuário", "mail": "E-mail",
+      "used": "Espaço usado na nuvem",
+      "check": "Entendo que isso apaga a conta e os dados dela na nuvem, e que não dá para desfazer.",
+      "delete": "Excluir minha conta", "cancel": "Cancelar e sair da conta",
+      "done": "Pronto: a sua conta foi excluída. O login e as sessões já foram encerrados, e a biblioteca na nuvem é apagada em seguida.",
+      "cancelled": "Você saiu da conta. Nada foi excluído.",
+      "busy": "Aguarde…",
+      "INVALID_EMAIL": "Esse e-mail não parece certo.", "RATE_LIMITED": "Muitas tentativas. Espere um pouco e tente de novo.",
+      "EMAIL_NOT_CONFIGURED": "O login por e-mail ainda não está disponível.", "WRONG_CODE": "Código errado. Tentativas restantes: {n}.",
+      "CODE_EXPIRED": "Código expirado. Peça um novo.", "NOT_SIGNED_IN": "A sessão expirou. Entre de novo.",
+      "network": "Não foi possível falar com o servidor. Verifique a internet e tente de novo.",
+      "error": "Algo deu errado: {detail}",
+      "nojs": "Esta parte da página precisa de JavaScript ligado no navegador.",
+    },
+    "delete_what_h": "O que é apagado e o que fica",
+    "delete_what": [
+      "<b>Na hora:</b> o login com e-mail, Google e Apple deixa de funcionar, as sessões são encerradas, os aparelhos são desconectados, os códigos de notificação são apagados e o seu e-mail, nome, foto e @nome são removidos.",
+      "<b>Logo em seguida, de forma automática:</b> a biblioteca na nuvem, as playlists, os aparelhos, os compartilhamentos enviados e recebidos, os seus bloqueios e o registro da conta. Os arquivos de áudio que mais ninguém tem são apagados do armazenamento.",
+      "<b>O que fica:</b> as músicas que outras pessoas já adicionaram às bibliotecas delas; os relatórios de travamento (apagados em 90 dias) e as estatísticas de desempenho, que não são ligados à conta; as denúncias que você fez ou recebeu; os bloqueios que outras pessoas fizeram contra você; e os registros de aviso (apagados depois de 7 dias, quando o próximo aviso é processado). Nesses registros fica só um número interno, que não leva mais a você.",
+      "<b>No seu aparelho:</b> as músicas, análises e gravações não são apagadas. Para apagar, desinstale o app ou apague os dados dele.",
+      'Mais detalhes na página de <a href="privacidade.html">privacidade</a>.',
+    ],
+    "delete_other_h": "Não consegue entrar?",
+    "delete_other": [
+      "Se você não tem mais acesso ao e-mail da conta, peça a exclusão por: " + C("canal privado de contato para pedidos de exclusão, por exemplo um e-mail"),
+      "Não peça pela página de suporte: ela é pública.",
+    ],
   },
   "en": {
     "lang": "en", "dir": "en/", "other": "../", "other_label": "Português", "other_lang": "pt-BR",
@@ -147,36 +266,149 @@ T = {
       f'<a class="btn" href="{REPO}/issues">Open a support request</a>',
       "Say which device you use (Mac, iPhone or Android), the app version and what happened.",
       "Don't put your email, passwords or other personal data in the request: it is public.",
+      'To delete your account and its data, see <a href="delete-account.html">Delete account</a>. About your data, see <a href="privacy.html">Privacy</a>.',
     ],
     "privacy_title": "Privacy",
     "privacy_body": [
-      ("What stays on your device", [
+      ("Summary", [
+        "You can use ChacotaMix without an account. Without one, your songs and library stay on your device only.",
+        "We show no ads, use no advertising ID and sell no data.",
+        "You can delete your account in the app or on the <a href=\"delete-account.html\">Delete account</a> page, without the app.",
+      ]),
+      ("What stays on your device only", [
         "Your songs, their analysis (BPM, key, waveforms, CUE points), playlists, recordings and settings are kept on the device.",
+        "Song analysis, including vocal detection (the vocal lane), runs on the device itself. Audio is not uploaded for it.",
         "On the Mac, imported songs are copied into the app's folder.",
       ]),
-      ("Account and cloud (optional)", [
-        "You can use the app without an account.",
-        "If you sign in (email code, Google or Apple), we keep your email address for signing in.",
-        "With an account, your library (titles, artists, analysis, playlists) and the audio files you upload are kept in the cloud so they show up on your other devices.",
-        "If you share a song with someone, they receive that song's file and analysis.",
-        "You can delete your account in the app. That deletes the account's data in the cloud.",
+      ("Account (optional)", [
+        "To sign in you use an email code, Google or Apple.",
+        "We keep your email address (once it is verified), your display name and your username (@handle). You can change both in the app.",
+        "If you sign in with Google, we also keep the name and profile photo link Google sends. If you sign in with Apple, we keep the name Apple sends on the first sign-in. With “Hide My Email”, we keep the address Apple creates for the app.",
+        "For each device connected to the account we keep its type (Mac, iPhone or Android), the computer's name on a Mac, and when it was last used. The device's access key is stored only in hashed form.",
+        "People who share songs with you, or who look up your exact @handle or exact email to share with you, see your display name and @handle. Your email is never shown to other people.",
+      ]),
+      ("Library and songs in the cloud (with an account)", [
+        "With an account, your library (titles, artists, file names, length, analysis, CUE points, notes and playlists) is kept in our database at Convex so it shows up on your other devices.",
+        "Audio files you upload to the cloud are stored in Cloudflare R2. The same file is stored only once, even if more than one person has that song.",
+        "Everything is sent over an encrypted connection (HTTPS).",
+      ]),
+      ("Sharing songs", [
+        "When you share a song with a person, they receive the file, that song's analysis, your message (if you write one) and your display name and @handle.",
+        "With a share link, anyone who opens it sees a page with the title, artist, BPM, who sent it and the message. A link lasts 7 days (you can choose up to 30) and works for up to 20 people. You can cancel a share in the app.",
+        "Anyone who already added the song to their library keeps it, even if you cancel the share or delete your account.",
+        "If you report a song you received, we keep the report (who reported, the shared song and the reason) for review.",
+      ]),
+      ("Camera", [
+        "On the phone, the camera is used only to read the QR code that connects the phone to the computer. The image is read on the device and is not stored or sent. You can also type the code.",
       ]),
       ("Microphone", [
-        "The app uses the microphone only when you measure a Bluetooth speaker's delay, for a few seconds. Nothing is recorded or sent.",
+        "Mac only: the app uses the microphone when you measure a Bluetooth speaker's delay, for a few seconds. Nothing is recorded or sent. The phone app does not use the microphone.",
       ]),
-      ("Performance data", [
-        "The app sends performance summaries (device model, OS version, app version and numbers such as stalls and memory use) so we can find and fix problems. They contain no songs and no text.",
+      ("Notifications", [
+        "The “someone shared a song with you” notice can be turned off in Settings → Account → “Notify me when someone shares a song with me”.",
+        "On Android, the app itself asks our server from time to time whether a new song arrived, and shows the notice on the phone. We don't use Google's notification service.",
+        "On iPhone, notices come through Apple's notification service. For that we keep the device's notification token and the notice's language. On the Mac, the app shows the notice while it is open.",
+        "The notification token is deleted when you sign out on that device or delete the account.",
+        "We keep a record of each notice (to whom, from whom, its title and text). It is deleted automatically after 7 days, when the next notice is processed.",
+      ]),
+      ("Crash reports (diagnostics)", [
+        "On iPhone and Android, if the app crashes, freezes, runs out of memory or takes too long to load a song, it sends a report so we can fix the problem.",
+        "A report has: the kind of problem, technical messages and pieces of the app's code (with song names, file names, addresses and emails removed on the phone and again on the server), the loading steps with times and memory, the phone model, the system version and the app version.",
+        "It uses a random number for this installation, which the server stores only in hashed form. That number is not linked to your account or to the connected device.",
+        "To turn it off: Settings → Performance → Send diagnostics. When it is off nothing is sent, and reports waiting to be sent are deleted.",
+        "Reports are deleted automatically after 90 days. After that only a count of how often each kind of problem happened is kept, without the installation number.",
+      ]),
+      ("Performance stats", [
+        "The app sends a small summary per session: device model, system version, app version and numbers such as frame times, audio dropouts and memory use. Never song titles, file names or anything personal.",
+        "Only devices connected to the cloud send it, but it does not record which device or account sent it.",
+        "To turn it off: on the phone, Settings → Performance → Share performance stats; on the Mac, Settings → Performance → Share performance stats.",
+        "Today these summaries have no automatic deletion period. " + C("retention period for performance stats"),
+      ]),
+      ("Deleting your account and data", [
+        "In the app: Account → Delete account. Without the app: the <a href=\"delete-account.html\">Delete account</a> page.",
+        "Right away: signing in with email, Google and Apple stops working, sessions end, devices are disconnected, notification tokens are deleted, and your email, name, photo and @handle are removed from the account.",
+        "Right after, automatically: your cloud library, playlists, devices, the shares you sent and received, your blocks and the account record are deleted. Audio files nobody else holds are deleted from storage.",
+        "What stays: songs other people already added to their libraries; crash reports and performance stats, which are not linked to the account (so we can't find them to delete them); reports you made or received; blocks other people made against you; and notice records, until they are deleted as described above. These records keep only an internal account number that no longer leads to you.",
+        "Data on your device (songs, analysis, recordings) is not deleted with the account. To delete it, uninstall the app or clear its data on the device.",
+      ]),
+      ("Age", [
+        C("age text reviewed by the controller / legal"),
+        "ChacotaMix is meant for people aged 13 and up. People under 13 should not create an account.",
+        "Teens (13 to 17) can use the app. We recommend that a parent or guardian knows they use it. Account features (sharing songs, links) work the same way for everyone.",
+        "We don't ask for or store your age or date of birth.",
+        "If we learn that an account belongs to someone under 13, we delete it. A parent or guardian can ask for deletion on the <a href=\"delete-account.html\">Delete account</a> page or through: " + C("private contact channel, e.g. an email address"),
+      ]),
+      ("Companies we use", [
+        "Convex (server and database), Cloudflare R2 (audio files), Google and Apple (only if you sign in with them), Apple Push Notification service (iPhone notices) and an email service for sign-in codes. " + C("name of the email service used in production (the code uses Resend)"),
+        "We don't share data with other companies for advertising.",
       ]),
       ("What we don't do", [
-        "We show no ads and sell no data.",
-        "This site uses no cookies, no tracking and no third-party fonts or scripts.",
+        "We show no ads, use no advertising ID and sell no data.",
+        "This site uses no cookies, no tracking and no third-party fonts or scripts. The Delete account page talks to the ChacotaMix server only when you ask it to.",
       ]),
-      ("Questions", [
-        'Contact us through the <a href="support.html">support</a> page.',
+      ("Controller and contact", [
+        "Responsible for the data: " + C("name of the person or company responsible (controller) and country"),
+        'For general questions, use the <a href="support.html">support</a> page. It is public: don\'t put your email or personal data there.',
+        "For requests about your data (access, correction, deletion): " + C("private contact channel, e.g. an email address"),
       ]),
     ],
-    "updated": "Updated 2026-12-15.",
+    "updated": "Updated 2026-12-17. Draft, not yet approved.",
     "support_file": "support.html", "privacy_file": "privacy.html",
+    "delete_link": "Delete account", "delete_file": "delete-account.html",
+    "delete_title": "Delete your ChacotaMix account",
+    "delete_intro": [
+      "Here you can ask for your ChacotaMix account and its data to be deleted, in the app or on this page, without the app.",
+      "If you use the app without an account, there is no account to delete: your songs stay on the device only.",
+    ],
+    "delete_app_h": "In the app",
+    "delete_app": [
+      ("On iPhone or Android", [
+        "Open ChacotaMix and tap the person icon at the top of the screen (<b>Account</b>). You can also go to the <b>CLOUD</b> tab and tap <b>Account</b>.",
+        "Tap <b>Delete account</b>.",
+        "In the confirmation, tap <b>Delete account</b> again.",
+      ]),
+      ("On the Mac", [
+        "Open ChacotaMix and go to <b>Settings…</b> (⌘ comma) → <b>Account</b>.",
+        "Click <b>Delete account</b>.",
+        "When it asks <b>Delete your account?</b>, click <b>Delete account</b>.",
+      ]),
+    ],
+    "delete_web_h": "On this page, without the app",
+    "delete_web_p": [
+      "Sign in with a code sent to your account's email. Then you see the account and confirm the deletion.",
+      "Signed in with Google or Apple? Use the same email: the code signs in to the same account. If you used Apple's “Hide My Email”, use the address Apple created (it ends in privaterelay.appleid.com). " + C("confirm the code reaches these Apple addresses"),
+      "If there is no account with that email, signing in creates an empty one, which you can delete right here.",
+    ],
+    "delete_js": {
+      "email": "Account email", "send": "Send code", "code": "6-digit code", "enter": "Sign in",
+      "sent": "We sent a code to {email}. It is valid for 10 minutes.", "again": "Use another email",
+      "account": "This is the account that will be deleted:", "name": "Name", "handle": "Username", "mail": "Email",
+      "used": "Cloud storage used",
+      "check": "I understand this deletes the account and its data in the cloud, and that it can't be undone.",
+      "delete": "Delete my account", "cancel": "Cancel and sign out",
+      "done": "Done: your account was deleted. Sign-in and sessions have ended, and the cloud library is deleted right after.",
+      "cancelled": "You signed out. Nothing was deleted.",
+      "busy": "Please wait…",
+      "INVALID_EMAIL": "That email doesn't look right.", "RATE_LIMITED": "Too many tries. Wait a bit and try again.",
+      "EMAIL_NOT_CONFIGURED": "Email sign-in isn't available yet.", "WRONG_CODE": "Wrong code. Tries left: {n}.",
+      "CODE_EXPIRED": "The code expired. Ask for a new one.", "NOT_SIGNED_IN": "The session expired. Sign in again.",
+      "network": "Couldn't reach the server. Check your internet connection and try again.",
+      "error": "Something went wrong: {detail}",
+      "nojs": "This part of the page needs JavaScript turned on in the browser.",
+    },
+    "delete_what_h": "What is deleted and what stays",
+    "delete_what": [
+      "<b>Right away:</b> signing in with email, Google and Apple stops working, sessions end, devices are disconnected, notification tokens are deleted, and your email, name, photo and @handle are removed.",
+      "<b>Right after, automatically:</b> your cloud library, playlists, devices, the shares you sent and received, your blocks and the account record. Audio files nobody else holds are deleted from storage.",
+      "<b>What stays:</b> songs other people already added to their libraries; crash reports (deleted after 90 days) and performance stats, which are not linked to the account; reports you made or received; blocks other people made against you; and notice records (deleted after 7 days, when the next notice is processed). These keep only an internal number that no longer leads to you.",
+      "<b>On your device:</b> songs, analysis and recordings are not deleted. To delete them, uninstall the app or clear its data.",
+      'More details on the <a href="privacy.html">privacy</a> page.',
+    ],
+    "delete_other_h": "Can't sign in?",
+    "delete_other": [
+      "If you no longer have access to the account's email, ask for deletion through: " + C("private contact channel for deletion requests, e.g. an email address"),
+      "Don't ask on the support page: it is public.",
+    ],
   },
 }
 
@@ -224,6 +456,28 @@ figcaption{margin-top:.5rem;font-size:1.05rem;color:var(--muted)}
 .prose p,.prose ul{max-width:860px}
 .prose h2{margin-top:2.2rem;font-size:1.5rem}
 .prose li{margin:.4rem 0}
+mark.todo{background:var(--b);color:#0E1015;font-weight:800;padding:0 .3em;border-radius:.3em}
+.prose h3{margin-top:1.4rem}
+.prose ol li{margin:.5rem 0}
+.delbox{max-width:860px;margin:1.4rem 0;display:flex;flex-direction:column;gap:1rem}
+.delbox form,.delbox .acct{display:flex;flex-direction:column;gap:.8rem}
+.delbox [hidden]{display:none!important}
+.delbox label{font-weight:700}
+.delbox input[type=email],.delbox input[type=text]{font:inherit;font-size:1.2rem;padding:.6rem .8rem;border-radius:.6rem;border:2px solid var(--border);background:var(--bg);color:var(--text);max-width:24rem}
+.delbox input:focus-visible,.delbox button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.delbox .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.delbox .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400}
+.delbox .check input{width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none}
+.delbox dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:0}
+.delbox dt{color:var(--muted)}
+.delbox dd{margin:0;font-weight:700;word-break:break-all}
+button.btn{cursor:pointer;font-family:inherit}
+button.btn:disabled{opacity:.5;cursor:default}
+.btn.danger{background:#FF6B6B;color:#0E1015}
+.btn.sec{background:var(--raised);color:var(--text);border:2px solid var(--border)}
+.delbox .err,.err{color:#FFB4B4;font-weight:700;margin:0}
+.err:empty{display:none}
+.delbox .ok{color:var(--ok);font-weight:700;font-size:1.2rem;margin:0}
 footer{padding:2rem 0 3rem;color:var(--muted)}
 footer a{margin-right:1.2rem}
 @media (max-width:720px){html{font-size:20px}.hero{grid-template-columns:1fr}.hero img{width:140px;height:140px;order:-1}h1{font-size:2.1rem}}
@@ -240,6 +494,85 @@ JS = """
     document.getElementById('mac-ver').textContent=el.getAttribute('data-ver')+' '+m.version+(m.date?' · '+m.date:'');
     if(m.sha256){var s=document.getElementById('mac-sha'); s.textContent=el.getAttribute('data-sha')+': '+m.sha256; s.hidden=false;}
   }).catch(function(){});
+})();
+"""
+
+
+# The web deletion flow (delete-account.html / excluir-conta.html). Same backend functions as the apps:
+# signin:startEmailSignIn → signin:completeEmailSignIn (Convex Auth session), users:me, users:deleteAccount
+# (token "" + Authorization: Bearer = the signed-in account, backend/convex/auth.ts checkToken). Tokens live only in
+# memory. ?backend=<loopback URL> is honoured only when the page itself is served from loopback (local tests).
+DEL_JS = r"""
+(function(){
+  var box=document.getElementById('del'); if(!box) return;
+  var M=JSON.parse(box.getAttribute('data-msgs')), lang=box.getAttribute('data-lang'), base=box.getAttribute('data-convex');
+  var loop=/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/;
+  try{var o=new URLSearchParams(location.search).get('backend');
+    if(o&&loop.test(o)&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) base=o;}catch(e){}
+  var S={email:null,access:null,refresh:null};
+  function $(id){return document.getElementById(id)}
+  function show(id){['del-email','del-code','del-acct','del-done'].forEach(function(x){$(x).hidden=(x!==id)})}
+  function err(t){$('del-err').textContent=t||''}
+  function fmt(s,v){return s.replace(/\{(\w+)\}/g,function(_,k){return v[k]==null?'':v[k]})}
+  function call(kind,path,args){
+    var h={'content-type':'application/json'}; if(S.access) h.authorization='Bearer '+S.access;
+    return fetch(base+'/api/'+kind,{method:'POST',headers:h,credentials:'omit',referrerPolicy:'no-referrer',
+      body:JSON.stringify({path:path,args:args,format:'json'})})
+      .then(function(r){return r.json()},function(){throw {net:true}})
+      .then(function(j){if(j.status!=='success') throw {msg:String(j.errorMessage||'error')}; return j.value});
+  }
+  function fail(e){
+    if(e&&e.net) return err(M.network);
+    var m=(e&&e.msg)||String(e);
+    if(/NOT_SIGNED_IN/.test(m)){S.access=S.refresh=null;show('del-email');return err(M.NOT_SIGNED_IN)}
+    err(fmt(M.error,{detail:m.split('\n')[0].slice(0,200)}));
+  }
+  function busy(b,on){b.disabled=on;b.setAttribute('aria-busy',on?'true':'false');
+    if(on){b.setAttribute('data-l',b.textContent);b.textContent=M.busy}else if(b.getAttribute('data-l')){b.textContent=b.getAttribute('data-l')}}
+  function size(n){if(!n) return '0 MB'; var u=['B','KB','MB','GB'],i=0; while(n>=1000&&i<3){n/=1000;i++} return n.toFixed(i?1:0).replace('.',lang==='en'?'.':',')+' '+u[i]}
+  function refresh(){ // the access token lives 5 minutes: get a fresh one before deleting
+    if(!S.refresh) return Promise.resolve();
+    var a=S.access; S.access=null;
+    return call('mutation','signin:refreshSession',{refreshToken:S.refresh}).then(function(r){
+      if(r&&r.kind==='rotated'&&r.tokens){S.access=r.tokens.accessToken;S.refresh=r.tokens.refreshToken}
+      else{S.access=S.refresh=null;throw {msg:'NOT_SIGNED_IN'}}
+    },function(e){S.access=a;throw e});
+  }
+  $('del-email').addEventListener('submit',function(ev){
+    ev.preventDefault(); err(); var b=this.querySelector('button'); var e=$('del-email-in').value.trim(); busy(b,true);
+    call('mutation','signin:startEmailSignIn',{email:e,locale:lang}).then(function(r){
+      if(!r.ok) return err(M[r.error]||fmt(M.error,{detail:r.error}));
+      S.email=e; $('del-sent').textContent=fmt(M.sent,{email:e}); $('del-code-in').value=''; show('del-code'); $('del-code-in').focus();
+    }).catch(fail).then(function(){busy(b,false)});
+  });
+  $('del-code').addEventListener('submit',function(ev){
+    ev.preventDefault(); err(); var b=this.querySelector('button'); busy(b,true);
+    call('mutation','signin:completeEmailSignIn',{email:S.email,code:$('del-code-in').value}).then(function(r){
+      if(r.status!=='complete'){var u=(r.userError||{}); return err(fmt(M[u.error]||M.error,{n:u.attemptsLeft,detail:u.error}))}
+      S.access=r.tokens.accessToken; S.refresh=r.tokens.refreshToken;
+      return call('query','users:me',{}).then(function(me){
+        if(!me) throw {msg:'NOT_SIGNED_IN'};
+        $('del-name').textContent=me.displayName||'—'; $('del-handle').textContent='@'+me.handle;
+        $('del-mail').textContent=me.email||'—'; $('del-used').textContent=size(me.usedBytes);
+        $('del-check').checked=false; $('del-go').disabled=true; show('del-acct'); $('del-check').focus();
+      });
+    }).catch(fail).then(function(){busy(b,false)});
+  });
+  $('del-again').addEventListener('click',function(){err();show('del-email');$('del-email-in').focus()});
+  $('del-check').addEventListener('change',function(){$('del-go').disabled=!this.checked});
+  $('del-go').addEventListener('click',function(){
+    if(!$('del-check').checked) return; var b=this; err(); busy(b,true);
+    refresh().then(function(){return call('mutation','users:deleteAccount',{token:'',confirm:'DELETE'})}).then(function(){
+      S={email:null,access:null,refresh:null}; $('del-done').textContent=M.done; show('del-done'); $('del-done').focus();
+    }).catch(fail).then(function(){busy(b,false);$('del-go').disabled=!$('del-check').checked});
+  });
+  $('del-cancel').addEventListener('click',function(){
+    var b=this; err(); busy(b,true);
+    refresh().then(function(){return call('mutation','users:signOutDevice',{token:'',refreshToken:S.refresh})}).catch(function(){}).then(function(){
+      S={email:null,access:null,refresh:null}; busy(b,false); show('del-email'); err(M.cancelled);
+    });
+  });
+  show('del-email');
 })();
 """
 
@@ -275,7 +608,7 @@ def header(t, depth, other_href):
 
 def footer(t):
   return f"""<footer><div class="wrap">
-<p><a href="{t['support_file']}">{t['support_link']}</a><a href="{t['privacy_file']}">{t['privacy_link']}</a><a href="{REPO}/releases">{t['dl_all']}</a></p>
+<p><a href="{t['support_file']}">{t['support_link']}</a><a href="{t['privacy_file']}">{t['privacy_link']}</a><a href="{t['delete_file']}">{t['delete_link']}</a><a href="{REPO}/releases">{t['dl_all']}</a></p>
 <p>{t['footer']}</p>
 </div></footer>
 """
@@ -327,8 +660,33 @@ def page(key, kind):
   title = t[f"{kind}_title"]
   other = T["en" if key == "pt" else "pt"][f"{kind}_file"]
   other = ("en/" + other) if key == "pt" else ("../" + other)
+  script = ""
   if kind == "support":
     body = "".join(f"<p>{p}</p>" for p in t["support_body"])
+  elif kind == "delete":
+    up = "../" if depth else ""
+    J = t["delete_js"]
+    body = "".join(f"<p>{p}</p>" for p in t["delete_intro"])
+    body += f"<h2>{t['delete_app_h']}</h2>" + "".join(f"<h3>{h}</h3><ol>" + "".join(f"<li>{li}</li>" for li in steps) + "</ol>" for h, steps in t["delete_app"])
+    body += f"<h2>{t['delete_web_h']}</h2>" + "".join(f"<p>{p}</p>" for p in t["delete_web_p"])
+    body += f"""<div class="card delbox" id="del" data-convex="{CONVEX}" data-lang="{t['lang']}" data-msgs="{html.escape(json.dumps(J, ensure_ascii=False))}">
+<noscript><p class="err">{J['nojs']}</p></noscript>
+<form id="del-email" hidden><label for="del-email-in">{J['email']}</label>
+<input id="del-email-in" type="email" autocomplete="email" required>
+<div class="row"><button class="btn" type="submit">{J['send']}</button></div></form>
+<form id="del-code" hidden><p id="del-sent" role="status"></p><label for="del-code-in">{J['code']}</label>
+<input id="del-code-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+<div class="row"><button class="btn" type="submit">{J['enter']}</button><button class="btn sec" type="button" id="del-again">{J['again']}</button></div></form>
+<div class="acct" id="del-acct" hidden><p>{J['account']}</p>
+<dl><dt>{J['name']}</dt><dd id="del-name"></dd><dt>{J['handle']}</dt><dd id="del-handle"></dd><dt>{J['mail']}</dt><dd id="del-mail"></dd><dt>{J['used']}</dt><dd id="del-used"></dd></dl>
+<label class="check"><input type="checkbox" id="del-check"><span>{J['check']}</span></label>
+<div class="row"><button class="btn danger" type="button" id="del-go" disabled>{J['delete']}</button><button class="btn sec" type="button" id="del-cancel">{J['cancel']}</button></div></div>
+<p class="ok" id="del-done" role="status" tabindex="-1" hidden></p>
+<p class="err" id="del-err" role="alert"></p>
+</div>"""
+    body += f"<h2>{t['delete_what_h']}</h2><ul>" + "".join(f"<li>{li}</li>" for li in t["delete_what"]) + "</ul>"
+    body += f"<h2>{t['delete_other_h']}</h2>" + "".join(f"<p>{p}</p>" for p in t["delete_other"])
+    script = f'<script src="{up}delete-account.js"></script>\n'
   else:
     body = "".join(f"<h2>{h}</h2><ul>" + "".join(f"<li>{li}</li>" for li in items) + "</ul>" for h, items in t["privacy_body"])
     body += f'<p class="note">{t["updated"]}</p>'
@@ -336,7 +694,7 @@ def page(key, kind):
 <h1>{title}</h1>
 {body}
 </div></section></main>
-""" + footer(t) + "</body></html>\n"
+""" + footer(t) + script + "</body></html>\n"
 
 
 def main():
@@ -349,6 +707,8 @@ def main():
     t = T[key]
     (ROOT / t["dir"] / t["support_file"]).write_text(page(key, "support"))
     (ROOT / t["dir"] / t["privacy_file"]).write_text(page(key, "privacy"))
+    (ROOT / t["dir"] / t["delete_file"]).write_text(page(key, "delete"))
+  (ROOT / "delete-account.js").write_text(DEL_JS.lstrip())
   rel = ROOT / "releases.json"
   if not rel.exists():
     rel.write_text('{\n  "mac": null\n}\n')

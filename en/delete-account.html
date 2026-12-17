@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete your ChacotaMix account · ChacotaMix</title>
+<meta name="description" content="ChacotaMix is a DJ app for Mac, iPhone and Android with Pioneer DDJ-FLX4 support.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="../img/mark.svg" alt="" width="44" height="44">ChacotaMix</a>
+<nav aria-label="menu"><a href="./#features">Features</a><a href="./#flx4">DDJ-FLX4</a><a href="./#download">Download</a><a href="support.html">Support</a><a class="lang" href="../excluir-conta.html" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+</div></header>
+<main><section><div class="wrap prose">
+<h1>Delete your ChacotaMix account</h1>
+<p>Here you can ask for your ChacotaMix account and its data to be deleted, in the app or on this page, without the app.</p><p>If you use the app without an account, there is no account to delete: your songs stay on the device only.</p><h2>In the app</h2><h3>On iPhone or Android</h3><ol><li>Open ChacotaMix and tap the person icon at the top of the screen (<b>Account</b>). You can also go to the <b>CLOUD</b> tab and tap <b>Account</b>.</li><li>Tap <b>Delete account</b>.</li><li>In the confirmation, tap <b>Delete account</b> again.</li></ol><h3>On the Mac</h3><ol><li>Open ChacotaMix and go to <b>Settings…</b> (⌘ comma) → <b>Account</b>.</li><li>Click <b>Delete account</b>.</li><li>When it asks <b>Delete your account?</b>, click <b>Delete account</b>.</li></ol><h2>On this page, without the app</h2><p>Sign in with a code sent to your account's email. Then you see the account and confirm the deletion.</p><p>Signed in with Google or Apple? Use the same email: the code signs in to the same account. If you used Apple's “Hide My Email”, use the address Apple created (it ends in privaterelay.appleid.com). <mark class="todo">[CONFIRMAR: confirm the code reaches these Apple addresses]</mark></p><p>If there is no account with that email, signing in creates an empty one, which you can delete right here.</p><div class="card delbox" id="del" data-convex="https://nautical-horse-908.convex.cloud" data-lang="en" data-msgs="{&quot;email&quot;: &quot;Account email&quot;, &quot;send&quot;: &quot;Send code&quot;, &quot;code&quot;: &quot;6-digit code&quot;, &quot;enter&quot;: &quot;Sign in&quot;, &quot;sent&quot;: &quot;We sent a code to {email}. It is valid for 10 minutes.&quot;, &quot;again&quot;: &quot;Use another email&quot;, &quot;account&quot;: &quot;This is the account that will be deleted:&quot;, &quot;name&quot;: &quot;Name&quot;, &quot;handle&quot;: &quot;Username&quot;, &quot;mail&quot;: &quot;Email&quot;, &quot;used&quot;: &quot;Cloud storage used&quot;, &quot;check&quot;: &quot;I understand this deletes the account and its data in the cloud, and that it can&#x27;t be undone.&quot;, &quot;delete&quot;: &quot;Delete my account&quot;, &quot;cancel&quot;: &quot;Cancel and sign out&quot;, &quot;done&quot;: &quot;Done: your account was deleted. Sign-in and sessions have ended, and the cloud library is deleted right after.&quot;, &quot;cancelled&quot;: &quot;You signed out. Nothing was deleted.&quot;, &quot;busy&quot;: &quot;Please wait…&quot;, &quot;INVALID_EMAIL&quot;: &quot;That email doesn&#x27;t look right.&quot;, &quot;RATE_LIMITED&quot;: &quot;Too many tries. Wait a bit and try again.&quot;, &quot;EMAIL_NOT_CONFIGURED&quot;: &quot;Email sign-in isn&#x27;t available yet.&quot;, &quot;WRONG_CODE&quot;: &quot;Wrong code. Tries left: {n}.&quot;, &quot;CODE_EXPIRED&quot;: &quot;The code expired. Ask for a new one.&quot;, &quot;NOT_SIGNED_IN&quot;: &quot;The session expired. Sign in again.&quot;, &quot;network&quot;: &quot;Couldn&#x27;t reach the server. Check your internet connection and try again.&quot;, &quot;error&quot;: &quot;Something went wrong: {detail}&quot;, &quot;nojs&quot;: &quot;This part of the page needs JavaScript turned on in the browser.&quot;}">
+<noscript><p class="err">This part of the page needs JavaScript turned on in the browser.</p></noscript>
+<form id="del-email" hidden><label for="del-email-in">Account email</label>
+<input id="del-email-in" type="email" autocomplete="email" required>
+<div class="row"><button class="btn" type="submit">Send code</button></div></form>
+<form id="del-code" hidden><p id="del-sent" role="status"></p><label for="del-code-in">6-digit code</label>
+<input id="del-code-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+<div class="row"><button class="btn" type="submit">Sign in</button><button class="btn sec" type="button" id="del-again">Use another email</button></div></form>
+<div class="acct" id="del-acct" hidden><p>This is the account that will be deleted:</p>
+<dl><dt>Name</dt><dd id="del-name"></dd><dt>Username</dt><dd id="del-handle"></dd><dt>Email</dt><dd id="del-mail"></dd><dt>Cloud storage used</dt><dd id="del-used"></dd></dl>
+<label class="check"><input type="checkbox" id="del-check"><span>I understand this deletes the account and its data in the cloud, and that it can't be undone.</span></label>
+<div class="row"><button class="btn danger" type="button" id="del-go" disabled>Delete my account</button><button class="btn sec" type="button" id="del-cancel">Cancel and sign out</button></div></div>
+<p class="ok" id="del-done" role="status" tabindex="-1" hidden></p>
+<p class="err" id="del-err" role="alert"></p>
+</div><h2>What is deleted and what stays</h2><ul><li><b>Right away:</b> signing in with email, Google and Apple stops working, sessions end, devices are disconnected, notification tokens are deleted, and your email, name, photo and @handle are removed.</li><li><b>Right after, automatically:</b> your cloud library, playlists, devices, the shares you sent and received, your blocks and the account record. Audio files nobody else holds are deleted from storage.</li><li><b>What stays:</b> songs other people already added to their libraries; crash reports (deleted after 90 days) and performance stats, which are not linked to the account; reports you made or received; blocks other people made against you; and notice records (deleted after 7 days, when the next notice is processed). These keep only an internal number that no longer leads to you.</li><li><b>On your device:</b> songs, analysis and recordings are not deleted. To delete them, uninstall the app or clear its data.</li><li>More details on the <a href="privacy.html">privacy</a> page.</li></ul><h2>Can't sign in?</h2><p>If you no longer have access to the account's email, ask for deletion through: <mark class="todo">[CONFIRMAR: private contact channel for deletion requests, e.g. an email address]</mark></p><p>Don't ask on the support page: it is public.</p>
+</div></section></main>
+<footer><div class="wrap">
+<p><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a><a href="https://github.com/rodriigovieira/chacotamix/releases">All versions</a></p>
+<p>ChacotaMix. No ads, no cookies, no tracking on this site.</p>
+</div></footer>
+<script src="../delete-account.js"></script>
+</body></html>
