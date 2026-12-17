@@ -104,6 +104,7 @@ T = {
       ]),
       ("Câmera", [
         "No celular, a câmera é usada só para ler o código QR que conecta o celular ao computador. A imagem é lida no próprio aparelho e não é guardada nem enviada. Também dá para digitar o código.",
+        "No Android, a leitura do QR usa o Google ML Kit, que roda no próprio aparelho. Segundo o Google, o ML Kit envia ao Google, por conexão cifrada (HTTPS), dados de diagnóstico e uso: informações do aparelho (fabricante, modelo, versão do sistema), do app (nome do pacote e versão), um identificador por instalação que, segundo o Google, não serve para identificar você nem o aparelho, e métricas de desempenho, configuração e códigos de erro. O Google diz que não repassa esses dados a terceiros. A imagem da câmera não está nessa lista. Fonte: página “ML Kit data disclosure” do Google. " + C("se o ML Kit envia esses dados também quando a leitura do QR não é usada; se o iPhone usa o ML Kit ou o leitor da Apple"),
       ]),
       ("Microfone", [
         "Só no Mac: o app usa o microfone quando você mede o atraso de uma caixa Bluetooth, por alguns segundos. Nada é gravado nem enviado. O app de celular não usa o microfone.",
@@ -143,7 +144,7 @@ T = {
         "Se soubermos que uma conta é de alguém com menos de 13 anos, nós a excluímos. Um pai, mãe ou responsável pode pedir a exclusão pela página <a href=\"excluir-conta.html\">Excluir conta</a> ou por: " + C("canal privado de contato, por exemplo um e-mail"),
       ]),
       ("Empresas que usamos", [
-        "Convex (servidor e banco de dados), Cloudflare R2 (arquivos de áudio), Google e Apple (só se você entrar com eles), Apple Push Notification service (avisos no iPhone) e um serviço de envio de e-mail para os códigos de login. " + C("nome do serviço de e-mail usado em produção (o código usa o Resend)"),
+        "Convex (servidor e banco de dados), Cloudflare R2 (arquivos de áudio), Google e Apple (só se você entrar com eles), Google ML Kit (leitura do QR no Android, veja Câmera), Apple Push Notification service (avisos no iPhone) e um serviço de envio de e-mail para os códigos de login. " + C("nome do serviço de e-mail usado em produção (o código usa o Resend)"),
         "Não compartilhamos dados com outras empresas para publicidade.",
       ]),
       ("O que não fazemos", [
@@ -300,6 +301,7 @@ T = {
       ]),
       ("Camera", [
         "On the phone, the camera is used only to read the QR code that connects the phone to the computer. The image is read on the device and is not stored or sent. You can also type the code.",
+        "On Android, reading the QR code uses Google ML Kit, which runs on the device. According to Google, ML Kit sends Google diagnostic and usage data over an encrypted connection (HTTPS): device information (manufacturer, model, OS version), app information (package name and version), a per-installation identifier that Google says is not meant to identify you or the device, and performance metrics, configuration and error codes. Google says it does not transfer this data to third parties. The camera image is not on that list. Source: Google's “ML Kit data disclosure” page. " + C("whether ML Kit also sends this data when the QR reader is not used; whether the iPhone uses ML Kit or Apple's reader"),
       ]),
       ("Microphone", [
         "Mac only: the app uses the microphone when you measure a Bluetooth speaker's delay, for a few seconds. Nothing is recorded or sent. The phone app does not use the microphone.",
@@ -339,7 +341,7 @@ T = {
         "If we learn that an account belongs to someone under 13, we delete it. A parent or guardian can ask for deletion on the <a href=\"delete-account.html\">Delete account</a> page or through: " + C("private contact channel, e.g. an email address"),
       ]),
       ("Companies we use", [
-        "Convex (server and database), Cloudflare R2 (audio files), Google and Apple (only if you sign in with them), Apple Push Notification service (iPhone notices) and an email service for sign-in codes. " + C("name of the email service used in production (the code uses Resend)"),
+        "Convex (server and database), Cloudflare R2 (audio files), Google and Apple (only if you sign in with them), Google ML Kit (QR reading on Android, see Camera), Apple Push Notification service (iPhone notices) and an email service for sign-in codes. " + C("name of the email service used in production (the code uses Resend)"),
         "We don't share data with other companies for advertising.",
       ]),
       ("What we don't do", [
