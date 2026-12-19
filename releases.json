@@ -1,14 +1,14 @@
 {
   "mac": {
-    "version": "1.1.11",
-    "build": "2612190030",
-    "url": "https://github.com/rodriigovieira/chacotamix/releases/download/v1.1.11/ChacotaMix-1.1.11.dmg",
-    "sha256": "38b4c62bf96ccc7df2d2ecc642d1315017acc3ea915b0004845c0f7e32018797",
+    "version": "1.1.12",
+    "build": "2612190307",
+    "url": "https://github.com/rodriigovieira/chacotamix/releases/download/v1.1.12/ChacotaMix-1.1.12.dmg",
+    "sha256": "7fd5d133c94bec233dd59f5fd597821f7d866bd77e6adf664b3b04f076ce68a5",
     "date": "2026-12-19",
     "minMacOS": "14.0",
     "signing": "developer-id",
     "notarized": true,
-    "commit": "0de0d4cedd90979a2f8feb58621c937b4b349778",
+    "commit": "e1b25b62fb668ba0a860020ee3b68c760b719ec6",
     "latestAlias": "https://github.com/rodriigovieira/chacotamix/releases/latest/download/ChacotaMix.dmg"
   }
 }
