@@ -119,6 +119,7 @@ T = {
       ("Relatórios de travamento (diagnósticos)", [
         "No iPhone e no Android, se o app fechar sozinho, travar, ficar sem memória ou demorar demais para carregar uma música, ele envia um relatório para a gente corrigir o problema.",
         "O relatório tem: o tipo do problema, mensagens técnicas e trechos do código do app (com nomes de músicas, arquivos, endereços e e-mails removidos no celular e de novo no servidor), as etapas do carregamento com tempos e memória, o modelo do celular, a versão do sistema e a versão do app.",
+        "No Mac, o envio vem desligado. Em Ajustes → Desempenho → Enviar diagnósticos, você pode compartilhar códigos de falhas e registros de importações ou carregamentos interrompidos, inclusive se o app foi fechado à força. Os registros incluem tempos, uso de memória, quantidade de decks tocando, atrasos no áudio, modelo do Mac e versões do app e do sistema. Não incluem nomes de músicas, arquivos ou dados da conta. O Mac mantém até 20 relatórios locais e apaga os que passaram de sete dias quando você usa o app. Ativar o envio não compartilha relatórios anteriores.",
         "Ele usa um número aleatório desta instalação, que o servidor guarda só de forma cifrada (hash). Esse número não é ligado à sua conta nem ao aparelho conectado.",
         "Para desligar: Ajustes → Desempenho → Enviar diagnósticos. Desligado, nada é enviado e os relatórios que esperavam envio são apagados.",
         "Os relatórios são apagados automaticamente depois de 90 dias. Depois disso fica só a contagem de quantas vezes cada tipo de problema aconteceu, sem o número da instalação.",
@@ -156,7 +157,7 @@ T = {
         "Para pedidos sobre os seus dados (acesso, correção, exclusão): " + "o e-mail de contato do desenvolvedor, que aparece na página do ChacotaMix no Google Play e na App Store.",
       ]),
     ],
-    "updated": "Atualizado em 17/12/2026.",
+    "updated": "Atualizado em 18/12/2026.",
     "support_file": "suporte.html", "privacy_file": "privacidade.html",
     "delete_link": "Excluir conta", "delete_file": "excluir-conta.html",
     "terms_link": "Termos de uso", "terms_file": "termos.html",
@@ -346,6 +347,7 @@ T = {
       ("Crash reports (diagnostics)", [
         "On iPhone and Android, if the app crashes, freezes, runs out of memory or takes too long to load a song, it sends a report so we can fix the problem.",
         "A report has: the kind of problem, technical messages and pieces of the app's code (with song names, file names, addresses and emails removed on the phone and again on the server), the loading steps with times and memory, the phone model, the system version and the app version.",
+        "On Mac, sharing is off by default. Under Settings → Performance → Send diagnostics, you can share crash codes and records of interrupted imports and deck loads, including force quits. Records include timing, memory use, the number of decks playing, audio delays, Mac model, and app and system versions. They contain no song names, files or account details. Your Mac keeps up to 20 local reports and removes those older than seven days when you use the app. Turning on sharing leaves earlier reports on your Mac.",
         "It uses a random number for this installation, which the server stores only in hashed form. That number is not linked to your account or to the connected device.",
         "To turn it off: Settings → Performance → Send diagnostics. When it is off nothing is sent, and reports waiting to be sent are deleted.",
         "Reports are deleted automatically after 90 days. After that only a count of how often each kind of problem happened is kept, without the installation number.",
@@ -383,7 +385,7 @@ T = {
         "For requests about your data (access, correction, deletion): " + "the developer contact email shown on ChacotaMix's Google Play and App Store pages.",
       ]),
     ],
-    "updated": "Updated 2026-12-17.",
+    "updated": "Updated 2026-12-18.",
     "support_file": "support.html", "privacy_file": "privacy.html",
     "delete_link": "Delete account", "delete_file": "delete-account.html",
     "terms_link": "Terms of use", "terms_file": "terms.html",
