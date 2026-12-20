@@ -10,5 +10,16 @@
     "notarized": true,
     "commit": "e1b25b62fb668ba0a860020ee3b68c760b719ec6",
     "latestAlias": "https://github.com/rodriigovieira/chacotamix/releases/latest/download/ChacotaMix.dmg"
+  },
+  "windows": {
+    "version": "1.1.12",
+    "build": "1",
+    "url": "https://github.com/rodriigovieira/chacotamix/releases/download/windows-v1.1.12/ChacotaMix-1.1.12-Windows-x64.exe",
+    "sha256": "d471f12e170a6e312b2e361e032bfed0c423b5ab7b6e7d94ed74b90889b20922",
+    "date": "2026-12-20",
+    "architecture": "x64",
+    "minWindows": "10",
+    "signing": "authenticode",
+    "publisher": "SOLUCOES RODRIGO RODRIGUES Ltda"
   }
 }

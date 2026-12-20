@@ -20,11 +20,11 @@ REPO = "https://github.com/rodriigovieira/chacotamix"
 T = {
   "pt": {
     "lang": "pt-BR", "dir": "", "other": "en/", "other_label": "English", "other_lang": "en",
-    "title": "ChacotaMix: app de DJ para Mac, iPhone e Android",
-    "desc": "ChacotaMix é um app de DJ para Mac, iPhone e Android, com suporte à controladora Pioneer DDJ-FLX4.",
+    "title": "ChacotaMix: app de DJ para Mac, Windows, iPhone e Android",
+    "desc": "Mixe músicas em dois decks e grave seus sets no Mac, Windows, iPhone e Android.",
     "nav": [("#recursos", "Recursos"), ("#flx4", "DDJ-FLX4"), ("#baixar", "Baixar"), ("suporte.html", "Suporte")],
-    "hero_h": "Mixe músicas no Mac, no iPhone e no Android.",
-    "hero_p": "ChacotaMix é um app de DJ simples de usar, com letras grandes e fáceis de ler, que funciona com a controladora Pioneer DDJ-FLX4.",
+    "hero_h": "Mixe músicas no Mac, no Windows, no iPhone e no Android.",
+    "hero_p": "Dois decks, letras grandes e controles fáceis de ler. Importe suas músicas, sincronize as batidas e grave seu set.",
     "hero_cta": "Baixar",
     "features_h": "Recursos",
     "features": [
@@ -34,7 +34,7 @@ T = {
       ("Modo controladora", "Com a controladora ligada, o app esconde o mixer da tela e deixa os decks e as ondas maiores."),
       ("Ganho automático", "As músicas saem no mesmo volume, sem uma estourar e a outra sumir."),
       ("Faixa de voz", "Uma faixa mostra onde tem voz na música, para não juntar duas vozes na mixagem."),
-      ("Biblioteca do app", "No Mac, as músicas importadas são copiadas para a biblioteca do app. Se você apagar ou mover o arquivo original, a música continua tocando."),
+      ("Biblioteca do app", "No Mac e no Windows, as músicas importadas são copiadas para a biblioteca do app. Se você apagar ou mover o arquivo original, a música continua tocando."),
       ("Importação rápida", "Arraste uma pasta: cada música aparece na hora, com o progresso, e a música que está tocando não para."),
     ],
     "shots": [
@@ -46,11 +46,20 @@ T = {
     "shots_note": "Imagens do app no Mac com músicas de demonstração.",
     "flx4_h": "Feito para a Pioneer DDJ-FLX4",
     "flx4_p": [
-      "Ligue a DDJ-FLX4 no USB e pronto: os decks, o mixer, os pads, o BROWSE e o LOAD funcionam direto.",
+      "No Windows, use o mouse e o teclado. Esta versão ainda não aceita a DDJ-FLX4.",
+      "Nos aparelhos compatíveis, ligue a DDJ-FLX4 no USB e pronto: os decks, o mixer, os pads, o BROWSE e o LOAD funcionam direto.",
       "No Mac, a música sai pela FLX4 e você ouve a pré-escuta no fone (CUE). Também dá para tocar numa caixa Bluetooth e usar a FLX4 só para o fone.",
       "No Android, ligue a DDJ-FLX4 por USB para controlar os decks e ouvir a pré-escuta no fone, com a mixagem saindo nas caixas.",
     ],
     "dl_h": "Baixar",
+    "win_btn": "Baixar para Windows",
+    "win_h": "Primeira vez no Windows",
+    "win_note": [
+      "Abra o instalador .exe e confira o nome do fornecedor, <b>SOLUCOES RODRIGO RODRIGUES Ltda</b>.",
+      "Clique em <b>Instalar</b> e abra o ChacotaMix pelo menu Iniciar.",
+      "Use <kbd>Ctrl + O</kbd> para importar músicas. Na tela de decks, <kbd>A</kbd> e <kbd>B</kbd> tocam ou pausam cada deck.",
+      "Esta versão usa mouse e teclado e exporta em WAV. O controle pela DDJ-FLX4 e a detecção de voz ainda não estão disponíveis no Windows.",
+    ],
     "dl_mac": "Mac", "dl_mac_req": "macOS 14 ou mais novo",
     "dl_soon": "Em breve", "dl_button": "Baixar para Mac", "dl_version": "Versão",
     "dl_iphone": "iPhone", "dl_iphone_btn": "Abrir na App Store",
@@ -68,7 +77,7 @@ T = {
     "support_body": [
       "Precisa de ajuda, achou um problema ou quer pedir um recurso? Abra um pedido no GitHub:",
       f'<a class="btn" href="{REPO}/issues">Abrir um pedido de suporte</a>',
-      "Diga qual aparelho você usa (Mac, iPhone ou Android), a versão do app e o que aconteceu.",
+      "Diga qual aparelho você usa (Mac, Windows, iPhone ou Android), a versão do app e o que aconteceu.",
       "Não coloque e-mail, senha nem outros dados pessoais no pedido: ele é público.",
       'Para excluir a sua conta e os dados dela, veja <a href="excluir-conta.html">Excluir conta</a>. Sobre os seus dados, veja <a href="privacidade.html">Privacidade</a>.',
     ],
@@ -82,13 +91,13 @@ T = {
       ("O que fica só no seu aparelho", [
         "Suas músicas, as análises (BPM, tom, ondas, pontos de CUE), as playlists, as gravações e os ajustes ficam guardados no próprio aparelho.",
         "A análise das músicas, inclusive a detecção de voz (a faixa de voz), é feita no próprio aparelho. O áudio não é enviado para isso.",
-        "No Mac, as músicas importadas são copiadas para a pasta do app.",
+        "No Mac e no Windows, as músicas importadas são copiadas para a pasta do app.",
       ]),
       ("Conta (opcional)", [
         "Para entrar, você usa um código por e-mail, o Google ou a Apple.",
         "Guardamos o seu e-mail (quando ele é confirmado), o nome de exibição e o nome de usuário (@nome). Você pode mudar os dois no app.",
         "Se você entrar com o Google, guardamos também o nome e o link da foto do perfil que o Google envia. Se entrar com a Apple, guardamos o nome que a Apple envia no primeiro login. Com “Ocultar meu e-mail”, guardamos o endereço que a Apple cria para o app.",
-        "Para cada aparelho conectado à conta, guardamos o tipo (Mac, iPhone ou Android), o nome do computador no Mac e quando ele foi usado pela última vez. A chave de acesso do aparelho é guardada só de forma cifrada (hash).",
+        "Para cada aparelho conectado à conta, guardamos o tipo (Mac, Windows, iPhone ou Android), o nome do computador no Mac e quando ele foi usado pela última vez. A chave de acesso do aparelho é guardada só de forma cifrada (hash).",
         "Quem compartilha músicas com você, ou procura o seu @nome exato ou o seu e-mail exato para compartilhar, vê o seu nome de exibição e o seu @nome. O seu e-mail não é mostrado para outras pessoas.",
       ]),
       ("Biblioteca e músicas na nuvem (com conta)", [
@@ -117,7 +126,7 @@ T = {
         "Guardamos um registro de cada aviso (para quem, de quem, título e texto do aviso). Ele é apagado automaticamente depois de 7 dias, quando o próximo aviso é processado.",
       ]),
       ("Relatórios de travamento (diagnósticos)", [
-        "No iPhone e no Android, se o app fechar sozinho, travar, ficar sem memória ou demorar demais para carregar uma música, ele envia um relatório para a gente corrigir o problema.",
+        "No Windows, no iPhone e no Android, se o app fechar sozinho, travar, ficar sem memória ou demorar demais para carregar uma música, ele envia um relatório para a gente corrigir o problema.",
         "O relatório tem: o tipo do problema, mensagens técnicas e trechos do código do app (com nomes de músicas, arquivos, endereços e e-mails removidos no celular e de novo no servidor), as etapas do carregamento com tempos e memória, o modelo do celular, a versão do sistema e a versão do app.",
         "No Mac, o envio vem desligado. Em Ajustes → Desempenho → Enviar diagnósticos, você pode compartilhar códigos de falhas e registros de importações ou carregamentos interrompidos, inclusive se o app foi fechado à força. Os registros incluem tempos, uso de memória, quantidade de decks tocando, atrasos no áudio, modelo do Mac e versões do app e do sistema. Não incluem nomes de músicas, arquivos ou dados da conta. O Mac mantém até 20 relatórios locais e apaga os que passaram de sete dias quando você usa o app. Ativar o envio não compartilha relatórios anteriores.",
         "Ele usa um número aleatório desta instalação, que o servidor guarda só de forma cifrada (hash). Esse número não é ligado à sua conta nem ao aparelho conectado.",
@@ -127,7 +136,7 @@ T = {
       ("Estatísticas de desempenho", [
         "O app envia um pequeno resumo por sessão de uso: modelo do aparelho, versão do sistema, versão do app e números como tempo dos quadros, falhas de áudio e uso de memória. Nunca nomes de músicas, arquivos ou dados pessoais.",
         "Esse resumo só é enviado por aparelhos conectados à nuvem, mas não guarda qual aparelho nem qual conta enviou.",
-        "Para desligar: no celular, Ajustes → Desempenho → Compartilhar dados de desempenho; no Mac, Ajustes → Desempenho → Compartilhar estatísticas de desempenho.",
+        "Para desligar: no celular ou no Windows, Ajustes → Desempenho → Compartilhar dados de desempenho; no Mac, Ajustes → Desempenho → Compartilhar estatísticas de desempenho.",
         "Hoje esses resumos não têm prazo automático para serem apagados.",
       ]),
       ("Excluir a conta e os dados", [
@@ -248,11 +257,11 @@ T = {
   },
   "en": {
     "lang": "en", "dir": "en/", "other": "../", "other_label": "Português", "other_lang": "pt-BR",
-    "title": "ChacotaMix: a DJ app for Mac, iPhone and Android",
-    "desc": "ChacotaMix is a DJ app for Mac, iPhone and Android with Pioneer DDJ-FLX4 support.",
+    "title": "ChacotaMix: a DJ app for Mac, Windows, iPhone and Android",
+    "desc": "Mix on two decks and record your sets on Mac, Windows, iPhone and Android.",
     "nav": [("#features", "Features"), ("#flx4", "DDJ-FLX4"), ("#download", "Download"), ("support.html", "Support")],
-    "hero_h": "Mix music on your Mac, iPhone and Android.",
-    "hero_p": "ChacotaMix is an easy DJ app with big, easy-to-read text that works with the Pioneer DDJ-FLX4 controller.",
+    "hero_h": "Mix music on your Mac, Windows, iPhone and Android.",
+    "hero_p": "Two decks with large, easy-to-read controls. Import your tracks, sync the beats and record your set.",
     "hero_cta": "Download",
     "features_h": "Features",
     "features": [
@@ -262,7 +271,7 @@ T = {
       ("Controller mode", "With a controller plugged in, the on-screen mixer hides and the decks and waveforms get bigger."),
       ("Auto-gain", "Songs play at the same loudness: no track blasting while the next one disappears."),
       ("Vocal lane", "A strip shows where the singing is, so you don't stack two vocals in a mix."),
-      ("Managed library", "On the Mac, imported songs are copied into the app's own library. Delete or move the original and the song still plays."),
+      ("Managed library", "On Mac and Windows, imported songs are copied into the app's own library. Delete or move the original and the song still plays."),
       ("Fast import", "Drop a folder: each song shows up at once with its progress, and the playing song never stops."),
     ],
     "shots": [
@@ -274,11 +283,20 @@ T = {
     "shots_note": "Screenshots from the Mac app with demo tracks.",
     "flx4_h": "Made for the Pioneer DDJ-FLX4",
     "flx4_p": [
-      "Plug the DDJ-FLX4 in over USB and go: decks, mixer, pads, BROWSE and LOAD work right away.",
+      "On Windows, use the mouse and keyboard. This version does not yet support the DDJ-FLX4.",
+      "On supported devices, plug the DDJ-FLX4 in over USB and go: decks, mixer, pads, BROWSE and LOAD work right away.",
       "On the Mac the mix plays through the FLX4 and you pre-listen on headphones (CUE). You can also play through a Bluetooth speaker and use the FLX4 for headphones only.",
       "On Android, plug the DDJ-FLX4 in over USB to control the decks and cue on headphones while the mix plays on the speakers.",
     ],
     "dl_h": "Download",
+    "win_btn": "Download for Windows",
+    "win_h": "First time on Windows",
+    "win_note": [
+      "Open the .exe installer and check that the publisher is <b>SOLUCOES RODRIGO RODRIGUES Ltda</b>.",
+      "Select <b>Install</b> and open ChacotaMix from the Start menu.",
+      "Use <kbd>Ctrl + O</kbd> to import music. On the decks screen, <kbd>A</kbd> and <kbd>B</kbd> play or pause each deck.",
+      "This version uses a mouse and keyboard and exports WAV files. DDJ-FLX4 control and vocal detection are not yet available on Windows.",
+    ],
     "dl_mac": "Mac", "dl_mac_req": "macOS 14 or later",
     "dl_soon": "Coming soon", "dl_button": "Download for Mac", "dl_version": "Version",
     "dl_iphone": "iPhone", "dl_iphone_btn": "Open in the App Store",
@@ -296,7 +314,7 @@ T = {
     "support_body": [
       "Need help, found a problem or want to ask for a feature? Open a request on GitHub:",
       f'<a class="btn" href="{REPO}/issues">Open a support request</a>',
-      "Say which device you use (Mac, iPhone or Android), the app version and what happened.",
+      "Say which device you use (Mac, Windows, iPhone or Android), the app version and what happened.",
       "Don't put your email, passwords or other personal data in the request: it is public.",
       'To delete your account and its data, see <a href="delete-account.html">Delete account</a>. About your data, see <a href="privacy.html">Privacy</a>.',
     ],
@@ -310,13 +328,13 @@ T = {
       ("What stays on your device only", [
         "Your songs, their analysis (BPM, key, waveforms, CUE points), playlists, recordings and settings are kept on the device.",
         "Song analysis, including vocal detection (the vocal lane), runs on the device itself. Audio is not uploaded for it.",
-        "On the Mac, imported songs are copied into the app's folder.",
+        "On Mac and Windows, imported songs are copied into the app's folder.",
       ]),
       ("Account (optional)", [
         "To sign in you use an email code, Google or Apple.",
         "We keep your email address (once it is verified), your display name and your username (@handle). You can change both in the app.",
         "If you sign in with Google, we also keep the name and profile photo link Google sends. If you sign in with Apple, we keep the name Apple sends on the first sign-in. With “Hide My Email”, we keep the address Apple creates for the app.",
-        "For each device connected to the account we keep its type (Mac, iPhone or Android), the computer's name on a Mac, and when it was last used. The device's access key is stored only in hashed form.",
+        "For each device connected to the account we keep its type (Mac, Windows, iPhone or Android), the computer's name on a Mac, and when it was last used. The device's access key is stored only in hashed form.",
         "People who share songs with you, or who look up your exact @handle or exact email to share with you, see your display name and @handle. Your email is never shown to other people.",
       ]),
       ("Library and songs in the cloud (with an account)", [
@@ -345,7 +363,7 @@ T = {
         "We keep a record of each notice (to whom, from whom, its title and text). It is deleted automatically after 7 days, when the next notice is processed.",
       ]),
       ("Crash reports (diagnostics)", [
-        "On iPhone and Android, if the app crashes, freezes, runs out of memory or takes too long to load a song, it sends a report so we can fix the problem.",
+        "On Windows, iPhone and Android, if the app crashes, freezes, runs out of memory or takes too long to load a song, it sends a report so we can fix the problem.",
         "A report has: the kind of problem, technical messages and pieces of the app's code (with song names, file names, addresses and emails removed on the phone and again on the server), the loading steps with times and memory, the phone model, the system version and the app version.",
         "On Mac, sharing is off by default. Under Settings → Performance → Send diagnostics, you can share crash codes and records of interrupted imports and deck loads, including force quits. Records include timing, memory use, the number of decks playing, audio delays, Mac model, and app and system versions. They contain no song names, files or account details. Your Mac keeps up to 20 local reports and removes those older than seven days when you use the app. Turning on sharing leaves earlier reports on your Mac.",
         "It uses a random number for this installation, which the server stores only in hashed form. That number is not linked to your account or to the connected device.",
@@ -355,7 +373,7 @@ T = {
       ("Performance stats", [
         "The app sends a small summary per session: device model, system version, app version and numbers such as frame times, audio dropouts and memory use. Never song titles, file names or anything personal.",
         "Only devices connected to the cloud send it, but it does not record which device or account sent it.",
-        "To turn it off: on the phone, Settings → Performance → Share performance stats; on the Mac, Settings → Performance → Share performance stats.",
+        "To turn it off: on the phone or on Windows, Settings → Performance → Share performance stats; on the Mac, Settings → Performance → Share performance stats.",
         "Today these summaries have no automatic deletion period.",
       ]),
       ("Deleting your account and data", [
@@ -510,10 +528,11 @@ figure{margin:0}
 figure img{width:100%;height:auto;border-radius:.8rem;border:2px solid var(--border);display:block}
 figcaption{margin-top:.5rem;font-size:1.05rem;color:var(--muted)}
 .note{color:var(--muted);font-size:.95rem}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.2rem}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+@media (max-width:800px){.dl{grid-template-columns:1fr}}
 .dl .card{display:flex;flex-direction:column;gap:.8rem}
 .dl h3{font-size:1.6rem}
-.meta{color:var(--muted);font-size:.95rem;word-break:break-all}
+.meta{color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
 .steps{background:var(--surface);border:2px solid var(--b);border-radius:1rem;padding:1.2rem 1.4rem;margin-top:1.6rem}
 .steps ol{margin:.4rem 0 0;padding-left:1.4rem}
 .steps li{margin:.4rem 0}
@@ -685,6 +704,20 @@ def index(key):
   shots = "".join(f'<figure><img src="{src}" alt="{html.escape(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for src, cap in t["shots"])
   flx = "".join(f"<p>{p}</p>" for p in t["flx4_p"])
   note = "".join(f"<li>{n}</li>" for n in t["dl_note"])
+  manifest = ROOT / "releases.json"
+  win = json.loads(manifest.read_text()).get("windows") if manifest.exists() else None
+  win_card = win_steps = ""
+  if win:
+    url = html.escape(win["url"], quote=True)
+    win_card = f"""<div class="card" id="windows-dl">
+<h3>Windows</h3>
+<a class="btn" id="windows-btn" href="{url}">{t['win_btn']}</a>
+<div class="meta">{t['dl_version']} {html.escape(win['version'])} · {html.escape(win['date'])}</div>
+<div class="meta">{t['dl_checksum']}: {html.escape(win['sha256'])}</div>
+<div class="meta">Windows 10 / 11 · x64 · <a href="{REPO}/releases">{t['dl_all']}</a></div>
+</div>"""
+    instructions = "".join(f"<li>{n}</li>" for n in t["win_note"])
+    win_steps = f"""<div class="steps"><h3>{t['win_h']}</h3><ol>{instructions}</ol></div>"""
   other = t["other"]
   return head(t, t["title"], depth) + header(t, depth, other) + f"""<main>
 <section><div class="wrap hero">
@@ -710,9 +743,11 @@ def index(key):
 <div class="meta" id="mac-sha" hidden></div>
 <div class="meta">{t['dl_mac_req']} · <a href="{REPO}/releases">{t['dl_all']}</a></div>
 </div>
+{win_card}
 <div class="card"><h3>{t['dl_iphone']}</h3><a class="btn" href="{IPHONE}">{t['dl_iphone_btn']}</a></div>
 <div class="card"><h3>{t['dl_android']}</h3><a class="btn off" aria-disabled="true">{t['dl_soon']}</a><div class="meta">{t['dl_android_txt']}</div></div>
 </div>
+{win_steps}
 <div class="steps"><h3>{t['dl_note_h']}</h3><ol>{note}</ol></div>
 </div></section>
 </main>
