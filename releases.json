@@ -12,10 +12,10 @@
     "latestAlias": "https://github.com/rodriigovieira/chacotamix/releases/latest/download/ChacotaMix.dmg"
   },
   "windows": {
-    "version": "1.1.12",
+    "version": "1.1.13",
     "build": "1",
-    "url": "https://github.com/rodriigovieira/chacotamix/releases/download/windows-v1.1.12/ChacotaMix-1.1.12-Windows-x64.exe",
-    "sha256": "d471f12e170a6e312b2e361e032bfed0c423b5ab7b6e7d94ed74b90889b20922",
+    "url": "https://github.com/rodriigovieira/chacotamix/releases/download/windows-v1.1.13/ChacotaMix-1.1.13-Windows-x64.exe",
+    "sha256": "dd7845926f2864d8e379686ae2d265195079d37e186cfa970d3dd7aafeb27b3c",
     "date": "2026-12-20",
     "architecture": "x64",
     "minWindows": "10",
